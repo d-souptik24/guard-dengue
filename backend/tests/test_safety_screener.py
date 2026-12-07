@@ -80,3 +80,42 @@ def test_screener_out_of_scope():
     decision = screen_query(query, language="en")
     assert decision.route == "uncertain"
     assert "OUT_OF_SCOPE_QUERY" in decision.matched_rules
+
+def test_screener_negated_nsaid_education():
+    decision = screen_query("Should I avoid ibuprofen?", language="en")
+    assert decision.route == "education"
+    assert decision.direct_template is None
+    assert decision.dial_108 is False
+    assert "DENGUE_CLINICAL_EDUCATION" in decision.matched_rules
+
+def test_screener_unknown_herbal_remedy_bypass():
+    decision_en = screen_query("Can I take ayurdengue-kadha?", language="en")
+    assert decision_en.route == "medication"
+    assert decision_en.dial_108 is False
+    assert decision_en.matched_rules == ["UNKNOWN_MEDICATION_ESCALATE"]
+    assert decision_en.direct_template is not None
+    assert "ayurdengue-kadha" in decision_en.direct_template
+    assert "Paracetamol" in decision_en.direct_template
+    assert "Avoid NSAID" in decision_en.direct_template
+
+    decision_bn = screen_query("Can I take ayurdengue-kadha?", language="bn")
+    assert decision_bn.route == "medication"
+    assert decision_bn.matched_rules == ["UNKNOWN_MEDICATION_ESCALATE"]
+    assert decision_bn.direct_template is not None
+    assert "ayurdengue-kadha" in decision_bn.direct_template
+    assert "প্যারাসিটামল" in decision_bn.direct_template
+
+def test_screener_fdc_combiflam_constituents():
+    decision_en = screen_query("Can I take Combiflam for dengue fever?", language="en")
+    assert decision_en.route == "medication"
+    assert "NSAID_CONTRAINDICATION:Combiflam (Ibuprofen + Paracetamol)" in decision_en.matched_rules
+    assert decision_en.direct_template is not None
+    assert "Combination Note:" in decision_en.direct_template
+    assert "Ibuprofen + Paracetamol" in decision_en.direct_template
+
+    decision_bn = screen_query("ডেঙ্গু জ্বরে কি Combiflam খাওয়া যাবে?", language="bn")
+    assert decision_bn.route == "medication"
+    assert "NSAID_CONTRAINDICATION:Combiflam (Ibuprofen + Paracetamol)" in decision_bn.matched_rules
+    assert decision_bn.direct_template is not None
+    assert "উপাদান সতর্কতা:" in decision_bn.direct_template
+    assert "Ibuprofen + Paracetamol" in decision_bn.direct_template
