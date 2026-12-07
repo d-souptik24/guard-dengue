@@ -58,17 +58,23 @@ export default function VerificationBadge({
   }
 
   // Default: pass
-  const displayScore = score !== undefined ? (score * 100).toFixed(0) : '94'
+  const displayScore = score !== undefined ? (score * 100).toFixed(0) : null
   return (
     <span
       className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-900 border border-teal-300/80 ${className}`}
-      title={`Clinical Claim Verification: ${displayScore}% confidence`}
+      title={
+        displayScore !== null
+          ? `Context check passed (${displayScore}% score)`
+          : 'Context check passed'
+      }
     >
       <CheckCircle2 className="w-3.5 h-3.5 text-teal-700" aria-hidden="true" />
-      <span>{isBn ? 'যাচাইকৃত তথ্য' : 'Verified Evidence'}</span>
-      <span className="text-[10px] font-mono text-teal-700 font-bold">
-        {displayScore}%
-      </span>
+      <span>{isBn ? 'তথ্য যাচাই সম্পন্ন' : 'Context check passed'}</span>
+      {displayScore !== null && (
+        <span className="text-[10px] font-mono text-teal-700 font-bold">
+          {displayScore}%
+        </span>
+      )}
     </span>
   )
 }

@@ -49,6 +49,9 @@ export interface EvidenceMetadata {
   chunk_id?: string
   review_status?: 'approved' | 'pending' | 'quarantined'
   corpus_release?: string
+  section_path?: string | null
+  page_start?: number | null
+  page_end?: number | null
 }
 
 /** A retrieved evidence chunk from Qdrant */
@@ -70,15 +73,24 @@ export interface GuardDengueResponse {
   answer: string               // The final published (verified) response
   evidence: EvidenceChunk[]    // Retrieved and used evidence chunks
   evidence_ok?: boolean
+  coverage_status?: 'complete' | 'partial' | 'unavailable'
+  coverage_reason_codes?: string[]
   attempts: number             // Number of draft-revision cycles (max 2)
   is_fallback?: boolean
   safety_disclaimer?: string   // Statutory medical disclaimer
   telephony_action?: {
-    recommended_call: string
-    helpline: string
-  }
+    type: string
+    number: string
+    label: string
+  } | null
   matched_rules?: string[]      // Deterministic safety rules that fired
-  verification_score?: number   // NLI claim verification score [0, 1]
+  verification_score?: number   // Claim verification score [0, 1]
+  conflict_counts?: {
+    input_conflicts?: number
+    context_conflicts?: number
+    fact_conflicts?: number
+  }
+  violations?: string[]
   final_output?: string
   metrics?: {
     total_latency_ms: number
@@ -86,7 +98,7 @@ export interface GuardDengueResponse {
     model_generation_ms: number
     nli_verification_ms: number
   }
-  // Inspector mode fields (for clinical trace panel)
+  // Observability panel fields (for live trace view)
   extracted_claims?: string[]
   kg_triples?: KGTriple[]
 }
@@ -143,7 +155,7 @@ export type ContrastMode = 'normal' | 'high'
 /** Application-level UI settings */
 export interface AppSettings {
   language: AppLanguage
-  inspectorMode: boolean      // Dr. Wazib's clinical trace panel toggle
+  inspectorMode: boolean      // Observability panel toggle
   fontSize: FontSize          // A-=sm(14px) | A=md(16px) | A+=lg(18px)
   contrast: ContrastMode      // normal | high (WCAG AA high-contrast mode)
 }
@@ -157,4 +169,36 @@ export interface ChatMessage {
   timestamp: string
   response?: GuardDengueResponse    // Only on assistant messages
   isStreaming?: boolean
+}
+
+// ─── Live Pipeline Trace (Observability State) ────────────────────────────────
+
+export type TraceStepState = 'pending' | 'running' | 'done' | 'skipped' | 'failed'
+
+export interface TraceStepStatus {
+  id: 'screener' | 'retrieve' | 'draft' | 'verify' | 'publish'
+  status: TraceStepState
+  latencyMs?: number
+}
+
+export interface PipelineTrace {
+  status: 'idle' | 'running' | 'complete' | 'error'
+  query: string
+  route?: RouteType
+  matchedRules: string[]
+  steps: TraceStepStatus[]
+  evidence: EvidenceChunk[]
+  coverageStatus?: 'complete' | 'partial' | 'unavailable'
+  coverageReasonCodes: string[]
+  attempts: number
+  verdict?: VerdictType
+  verificationScore?: number
+  conflictCounts?: {
+    input_conflicts?: number
+    context_conflicts?: number
+    fact_conflicts?: number
+  }
+  violations: string[]
+  metrics?: GuardDengueResponse['metrics']
+  isOfflineFallback: boolean
 }

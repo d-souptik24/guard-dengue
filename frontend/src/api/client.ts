@@ -3,7 +3,7 @@
  *
  * Handles all communication with the FastAPI + LangGraph backend.
  * Supports both one-shot JSON responses and SSE streaming for real-time
- * LangGraph state-node updates (used by the Inspector Mode panel).
+ * LangGraph state-node updates (used by the Observability panel).
  */
 import type { GuardDengueResponse, StreamEvent } from "@/types";
 import { ENDPOINTS } from "@/constants";

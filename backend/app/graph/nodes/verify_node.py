@@ -1,6 +1,7 @@
 """
 GuardDengue — LangGraph Node: Claim Verification Gate (Zone 5)
 """
+import json
 from typing import Any
 from app.schemas.state import DengueGraphState
 from app.verification.engine import verification_engine
@@ -15,6 +16,17 @@ def verify_node(state: DengueGraphState) -> dict[str, Any]:
         evidence_chunks=evidence,
         user_question=question
     )
+
+    try:
+        from opentelemetry import trace
+
+        span = trace.get_current_span()
+        if span:
+            span.set_attribute("guarddengue.verification_score", report.verification_score)
+            span.set_attribute("guarddengue.verdict", report.verdict)
+            span.set_attribute("guarddengue.conflict_counts", json.dumps(report.conflict_counts))
+    except Exception:
+        pass
 
     trace_step = {
         "node": "verify_node",
@@ -31,6 +43,7 @@ def verify_node(state: DengueGraphState) -> dict[str, Any]:
         "verification_score": report.verification_score,
         "conflict_counts": report.conflict_counts,
         "extracted_claims": report.extracted_claims,
+        "violations": report.violations,
         "verification_latency_ms": report.verification_latency_ms,
         "trace_steps": [trace_step],
     }

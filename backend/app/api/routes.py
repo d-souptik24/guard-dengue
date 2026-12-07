@@ -13,11 +13,11 @@ from fastapi import APIRouter, HTTPException, status
 from sse_starlette.sse import EventSourceResponse
 
 from app.core.config import settings
+from app.core.telemetry import pipeline_trace_span
 from app.schemas.chat import ChatRequest, ChatResponse, LatencyMetrics
 from app.schemas.evidence import EvidenceChunk
-from app.schemas.state import DengueGraphState
 from app.graph.workflow import clinical_pipeline
-from app.api.sse import stream_pipeline_events
+from app.api.sse import build_initial_state, stream_pipeline_events
 
 router = APIRouter()
 
@@ -28,39 +28,16 @@ async def chat_endpoint(req: ChatRequest):
     """
     start_time = time.perf_counter()
     session_id = req.session_id or f"sess_{uuid.uuid4().hex[:8]}"
-
-    initial_state: DengueGraphState = {
-        "session_id": session_id,
-        "question": req.message,
-        "language": req.language or "en",
-        "history": [{"role": m.role, "content": m.content} for m in req.history],
-        "client_timestamp": req.client_timestamp,
-        "route": "uncertain",
-        "matched_rules": [],
-        "intent_description": "",
-        "zone2_latency_ms": 0.0,
-        "evidence": [],
-        "evidence_ok": False,
-        "coverage_status": "unavailable",
-        "retrieval_latency_ms": 0.0,
-        "draft": "",
-        "attempts": 0,
-        "generation_latency_ms": 0.0,
-        "verdict": "reject",
-        "verification_score": 0.0,
-        "conflict_counts": {},
-        "extracted_claims": [],
-        "verification_latency_ms": 0.0,
-        "answer": "",
-        "is_fallback": False,
-        "safety_disclaimer": "",
-        "telephony_action": None,
-        "trace_steps": [],
-        "token_usage": {},
-    }
+    initial_state = build_initial_state(req, session_id)
 
     try:
-        final_state = clinical_pipeline.invoke(initial_state)
+        with pipeline_trace_span(req.message) as trace_box:
+            final_state = clinical_pipeline.invoke(initial_state)
+            trace_box.update({
+                "answer": final_state.get("answer", ""),
+                "route": final_state.get("route"),
+                "verdict": final_state.get("verdict"),
+            })
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

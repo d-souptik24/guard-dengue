@@ -33,6 +33,7 @@ class DengueGraphState(TypedDict):
     evidence: list[dict[str, Any]]
     evidence_ok: bool
     coverage_status: Literal["complete", "partial", "unavailable"]
+    coverage_reason_codes: list[str]
     retrieval_latency_ms: float
     
     # ─── 4. Zone 3 Draft Generation & Bounded Revision Loop ───────────────────
@@ -45,6 +46,7 @@ class DengueGraphState(TypedDict):
     verification_score: float       # NLI cross-encoder confidence score [0, 1]
     conflict_counts: dict[str, int] # {"input_conflicts": 0, "context_conflicts": 0, "fact_conflicts": 0}
     extracted_claims: list[str]
+    violations: list[str]
     verification_latency_ms: float
     
     # ─── 6. Final Certified Output & Telemetry ───────────────────────────────

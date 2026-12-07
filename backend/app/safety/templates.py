@@ -1,8 +1,8 @@
 """
-GuardDengue — Pre-compiled Clinical Safety Templates (Zone 2)
+GuardDengue — Pre-compiled Safety Templates (Zone 2)
 
-Curated, medically verified static responses for emergency bypasses,
-contraindicated NSAID intercepts, and chronic prescription guidance.
+Static templates for emergency bypasses, contraindicated NSAID intercepts,
+chronic prescription guidance, and disclaimers.
 These responses bypass generative inference completely with zero latency.
 """
 
@@ -73,6 +73,25 @@ NSAID_CHRONIC_RX_BN = (
     "- চিকিৎসক আপনার সামগ্রিক স্বাস্থ্য পরীক্ষা করে নিরাপদ ব্যবস্থা নির্ধারণ করবেন।"
 )
 
+# ─── 3b. Unknown / Uncataloged Medication Templates ───────────────────────────
+UNKNOWN_MEDICATION_EN = (
+    "⚠️ **MEDICATION SAFETY NOTICE: CHECK WITH A DOCTOR BEFORE TAKING {drug_name}**\n\n"
+    "**{drug_name}** is not in our WHO 2025 dengue medication list, and unverified herbal or home remedies can sometimes harm the liver, stomach, or platelets during dengue.\n\n"
+    "**What to do instead:**\n\n"
+    "- **Ask a qualified doctor before taking {drug_name}** or any herbal, Ayurvedic, or unverified remedy for dengue.\n"
+    "- **Paracetamol** is the only recommended fever medicine in dengue, and should be taken only under medical guidance within safe dosing limits.\n"
+    "- **Avoid NSAID painkillers** (such as Aspirin, Ibuprofen, Combiflam, Diclofenac, or Naproxen), as they increase bleeding risk in dengue."
+)
+
+UNKNOWN_MEDICATION_BN = (
+    "⚠️ **ওষুধ সতর্কতা: {drug_name} নেওয়ার আগে চিকিৎসকের পরামর্শ নিন**\n\n"
+    "**{drug_name}** আমাদের হু (WHO ২০২৫) ডেঙ্গু ওষুধের তালিকায় নেই। ডেঙ্গু জ্বরে যাচাইবিহীন ভেষজ বা ঘরোয়া ওষুধ কখনো কখনো লিভার, পাকস্থলী বা প্লাটিলেটের ক্ষতি করতে পারে।\n\n"
+    "**নিরাপদ করণীয়:**\n\n"
+    "- ডেঙ্গুতে **{drug_name}** বা যেকোনো ভেষজ, আয়ুর্বেদিক বা অজানা ওষুধ খাওয়ার আগে অবশ্যই নিবন্ধিত চিকিৎসকের পরামর্শ নিন।\n"
+    "- ডেঙ্গুতে জ্বর কমানোর জন্য শুধুমাত্র **প্যারাসিটামল (Paracetamol)** নিরাপদ হিসেবে বিবেচিত হয়, তাও চিকিৎসকের নির্দেশিত সঠিক মাত্রায়।\n"
+    "- **NSAID জাতীয় ব্যথানাশক ওষুধ** (যেমন অ্যাসপিরিন, আইবুপ্রোফেন, ব্রুফেন, কম্বিফ্লাম বা ডাইক্লোফেনাক) সম্পূর্ণ এড়িয়ে চলুন, কারণ এগুলি রক্তক্ষরণের ঝুঁকি বাড়ায়।"
+)
+
 # ─── 4. Out-of-Scope / Uncertain Templates ───────────────────────────────────
 ABSTAIN_UNCERTAIN_EN = (
     "I can only provide guidance related to Dengue fever, its clinical warning signs, diagnostic timelines, and medication safety. "
@@ -88,11 +107,11 @@ ABSTAIN_UNCERTAIN_BN = (
 
 # ─── 5. Universal Safety Disclaimers ─────────────────────────────────────────
 DISCLAIMER_EN = (
-    "GuardDengue provides algorithmic clinical decision support based on WHO (2024), NCVBDC, and ICMR guidelines. "
-    "This does not substitute for certified clinical diagnosis or medical treatment. In any emergency, dial 108 immediately."
+    "GuardDengue shares general dengue information from WHO 2025 guidelines. "
+    "It is a student project, not a doctor. If symptoms get worse, call 108 or go to a hospital."
 )
 
 DISCLAIMER_BN = (
-    "গার্ডডেঙ্গু হু (WHO ২০২৪), এনসিভিবিডিসি এবং আইসিএমআর নির্দেশিকার ভিত্তিতে তথ্য প্রদান করে। "
-    "এটি কোনো নিবন্ধিত চিকিৎসকের বিকল্প নয়। যেকোনো জরুরী পরিস্থিতিতে অবিলম্বে ১০৮ নম্বরে ফোন করুন।"
+    "গার্ডডেঙ্গু হু (WHO ২০২৫) নির্দেশিকা থেকে সাধারণ ডেঙ্গু সংক্রান্ত তথ্য দেয়। "
+    "এটি একটি ছাত্র-প্রকল্প, কোনো চিকিৎসক নয়। লক্ষণ খারাপ হলে ১০৮ নম্বরে কল করুন অথবা হাসপাতালে যান।"
 )

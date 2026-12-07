@@ -61,6 +61,9 @@ export const QUICK_PROMPTS: Record<AppLanguage, string[]> = {
 
 // ─── Source Authority Display Map ─────────────────────────────────────────────
 export const SOURCE_DISPLAY: Record<string, string> = {
+  'https://www.who.int/publications/i/item/9789240111110': 'WHO Arboviral Guideline (2025)',
+  'https://www.who.int/publications/i/item/B09394':        'WHO Dengue Lab Guidance (2025)',
+  'WHO Arboviral Diseases Guideline (2025)':    'WHO Arboviral (2025)',
   'WHO Dengue Guidelines':                      'WHO',
   'WHO Clinical Management Guidelines':         'WHO Clinical',
   'WHO Clinical Guidelines for Dengue Case Management': 'WHO Case Mgmt',

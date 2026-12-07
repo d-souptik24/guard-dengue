@@ -40,7 +40,7 @@ export default function GovFooter({ className = '' }: GovFooterProps) {
             <li aria-hidden="true" className="text-wb-border">|</li>
             <li>
               <Link to="/about#guidelines" className="hover:text-wb-amber-700 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-wb-amber-700 p-1">
-                {isBn ? 'ক্লিনিক্যাল নির্দেশিকা (WHO / ICMR)' : 'Clinical Guidelines'}
+                {isBn ? 'স্বাস্থ্য নির্দেশিকা (WHO ২০২৫)' : 'WHO 2025 guidelines'}
               </Link>
             </li>
             <li aria-hidden="true" className="text-wb-border">|</li>
@@ -71,8 +71,8 @@ export default function GovFooter({ className = '' }: GovFooterProps) {
           </p>
           <p>
             {isBn
-              ? 'গার্ডডেঙ্গু কলকাতা বিশ্ববিদ্যালয়ের এ.কে.সি.এস.আই.টি-র একটি গবেষণামূলক স্বাস্থ্য সচেতনতা প্রোটোটাইপ। এটি WHO এবং ICMR নির্দেশিকার ভিত্তিতে তথ্য সরবরাহ করে এবং কোনোভাবেই চিকিৎসাগত নির্ণয় (Diagnosis), ক্লিনিক্যাল ট্রায়াজ, বা প্রেসক্রিপশন প্রদান করে না। কোনো জরুরি শারীরিক পরিস্থিতিতে অবিলম্বে ১০৮/১০২ নম্বরে যোগাযোগ করুন অথবা নিকটবর্তী হাসপাতালে যান।'
-              : 'GuardDengue is an academic health-awareness research prototype developed at A.K.C.S.I.T., University of Calcutta, proposed for the Department of Health & Family Welfare, Government of West Bengal. It provides evidence-grounded information from WHO and ICMR guidelines and does NOT provide medical diagnosis, clinical triage, or prescriptions. For medical emergencies, dial 108/102 immediately.'}
+              ? 'গার্ডডেঙ্গু কলকাতা বিশ্ববিদ্যালয়ের এ.কে.সি.এস.আই.টি-র একটি গবেষণামূলক স্বাস্থ্য সচেতনতা প্রোটোটাইপ। এটি WHO ২০২৫ নির্দেশিকার ভিত্তিতে তথ্য সরবরাহ করে এবং কোনোভাবেই চিকিৎসাগত নির্ণয় (Diagnosis), ক্লিনিক্যাল ট্রায়াজ, বা প্রেসক্রিপশন প্রদান করে না। কোনো জরুরি শারীরিক পরিস্থিতিতে অবিলম্বে ১০৮/১০২ নম্বরে যোগাযোগ করুন অথবা নিকটবর্তী হাসপাতালে যান।'
+              : 'GuardDengue is an academic health-awareness research prototype developed at A.K.C.S.I.T., University of Calcutta, proposed for the Department of Health & Family Welfare, Government of West Bengal. It provides evidence-grounded information from WHO 2025 guidelines and does NOT provide medical diagnosis, clinical triage, or prescriptions. For medical emergencies, dial 108/102 immediately.'}
           </p>
         </div>
 

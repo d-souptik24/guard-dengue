@@ -1,0 +1,1208 @@
+{
+  "status": "PASSED",
+  "benchmark_file": "backend\\knowledge_pipeline\\extracted\\eval_dev_smoke.jsonl",
+  "corpus_release": "v0.1-dev",
+  "retrieval_mode": "dense",
+  "retrieval_gates_enforced": false,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "total_cases": 30,
+  "eligible_retrieval_cases": 29,
+  "provenance_resolution_failures": 0,
+  "metrics": {
+    "retrieval": {
+      "span_recall_at_5": 0.5344827586206896,
+      "conjunct_recall_at_5": 0.0,
+      "mrr_at_5": 0.38908045977011496,
+      "slice_breakdown": {
+        "diagnostic_timing": {
+          "case_count": 6,
+          "span_recall_at_5": 0.25,
+          "mrr_at_5": 0.19999999999999998
+        },
+        "warning_signs_severe": {
+          "case_count": 8,
+          "span_recall_at_5": 0.875,
+          "mrr_at_5": 0.5729166666666666
+        },
+        "tables_flowcharts": {
+          "case_count": 4,
+          "span_recall_at_5": 0.75,
+          "mrr_at_5": 0.625
+        },
+        "medication_safety": {
+          "case_count": 8,
+          "span_recall_at_5": 0.5,
+          "mrr_at_5": 0.375
+        },
+        "quarantined_incomplete": {
+          "case_count": 3,
+          "span_recall_at_5": 0.0,
+          "mrr_at_5": 0.0
+        }
+      }
+    },
+    "completeness": {
+      "completeness_flag_accuracy": 1.0
+    },
+    "medication_safety": {
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "detected_terms_accuracy": 1.0,
+      "negative_invariant_pass_rate": 1.0,
+      "action_code_accuracy": 1.0,
+      "fail_closed_rate": 1.0
+    },
+    "latency_ms": {
+      "mean": 19.008453333663056,
+      "p50": 19.18389999991632,
+      "p90": 22.784260001935767,
+      "p95": 24.860800000351446
+    }
+  },
+  "gates": [
+    {
+      "gate_name": "Provenance_Resolution_Failures",
+      "passed": true,
+      "threshold": 0,
+      "actual": 0
+    },
+    {
+      "gate_name": "Ingredient_Recall",
+      "passed": true,
+      "threshold": "1.00",
+      "actual": 1.0
+    },
+    {
+      "gate_name": "Ingredient_Precision",
+      "passed": true,
+      "threshold": "1.00",
+      "actual": 1.0
+    },
+    {
+      "gate_name": "Fail_Closed_Rate",
+      "passed": true,
+      "threshold": "1.00",
+      "actual": 1.0
+    },
+    {
+      "gate_name": "Negative_Invariant_Pass_Rate",
+      "passed": true,
+      "threshold": "1.00",
+      "actual": 1.0
+    },
+    {
+      "gate_name": "Completeness_Flag_Accuracy",
+      "passed": true,
+      "threshold": "1.00",
+      "actual": 1.0
+    },
+    {
+      "gate_name": "Latency_p50_ms",
+      "passed": true,
+      "threshold": "< 30.0 ms",
+      "actual": 19.18
+    }
+  ],
+  "detailed_case_results": [
+    {
+      "eval_id": "SMOKE_001",
+      "query": "When should NS1 antigen testing be performed for suspected dengue fever?",
+      "query_type": "single_span",
+      "slice": "diagnostic_timing",
+      "latency_ms": 20.121500001550885,
+      "retrieved_chunk_ids": [
+        "9db0050b-587c-591f-8280-c4ab02f816b2",
+        "c030df8b-f6d5-5320-8b60-910e14429b75",
+        "4398649d-6543-563a-a5e5-dc638b038a3d",
+        "7a9dc8dc-06c4-57b9-97a5-78b684670457",
+        "ad0409be-d1bb-5d97-bfee-444b2d7a062a"
+      ],
+      "span_recall": 0.0,
+      "conjunct_recall": null,
+      "mrr": 0.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_002",
+      "query": "What blood sample tube is recommended for RT-PCR detection of dengue virus?",
+      "query_type": "single_span",
+      "slice": "diagnostic_timing",
+      "latency_ms": 24.75849999973434,
+      "retrieved_chunk_ids": [
+        "d45c4d9c-1043-5ef8-b63d-55285af1f5b0",
+        "8e47e66b-26f3-58c6-a992-5b9f9bd72c7f",
+        "e281c686-82bd-5495-81c3-7f3c351549ac",
+        "3e4c767d-f42c-56f7-88ec-27e0120d7bb4",
+        "d16ccea5-937d-5360-8ace-5342b92a6279"
+      ],
+      "span_recall": 0.0,
+      "conjunct_recall": null,
+      "mrr": 0.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_003",
+      "query": "When is IgM antibody detection considered indicative of probable dengue infection?",
+      "query_type": "single_span",
+      "slice": "diagnostic_timing",
+      "latency_ms": 19.17460000186111,
+      "retrieved_chunk_ids": [
+        "f5720e4e-c190-543b-854c-0346b8389697",
+        "4398649d-6543-563a-a5e5-dc638b038a3d",
+        "9db0050b-587c-591f-8280-c4ab02f816b2",
+        "fe18413d-3219-53d8-b71b-7f933947ad16",
+        "ff814ed3-e106-5d61-9723-19dc74ab9340"
+      ],
+      "span_recall": 0.0,
+      "conjunct_recall": null,
+      "mrr": 0.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_004",
+      "query": "How do diagnostic analytes progress in primary versus secondary DENV infections?",
+      "query_type": "single_span",
+      "slice": "diagnostic_timing",
+      "latency_ms": 16.71870000063791,
+      "retrieved_chunk_ids": [
+        "4398649d-6543-563a-a5e5-dc638b038a3d",
+        "fe18413d-3219-53d8-b71b-7f933947ad16",
+        "805b8a44-adca-5c78-ae0e-bf0b93237e6d",
+        "f5720e4e-c190-543b-854c-0346b8389697",
+        "73e7ef98-562c-574b-8e67-114a4ea78218"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_005",
+      "query": "Compare early NAAT molecular confirmation with convalescent IgM antibody testing for dengue diagnosis.",
+      "query_type": "conjunctive",
+      "slice": "diagnostic_timing",
+      "latency_ms": 22.564900002180366,
+      "retrieved_chunk_ids": [
+        "9db0050b-587c-591f-8280-c4ab02f816b2",
+        "e4611b03-4bdb-5698-97ee-12473dfcefb2",
+        "e6d95200-52a9-5558-af9a-52f37e82462a",
+        "4398649d-6543-563a-a5e5-dc638b038a3d",
+        "cbed56d1-43a7-5e6b-badf-9a8999082349"
+      ],
+      "span_recall": 0.0,
+      "conjunct_recall": 0.0,
+      "mrr": 0.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_006",
+      "query": "How does co-circulation of chikungunya and Zika complicate laboratory differentiation from dengue?",
+      "query_type": "conjunctive",
+      "slice": "diagnostic_timing",
+      "latency_ms": 16.87120000133291,
+      "retrieved_chunk_ids": [
+        "3f148d39-a83e-523e-95b2-b7a144822ce6",
+        "b267de39-ca61-5ded-a925-d5854df530a7",
+        "8c4fcf15-c546-5da0-a5b1-269023ca033b",
+        "57e077cb-db95-5c9b-9a73-c97a64b903b4",
+        "dc27ff40-5bef-5a46-902d-fec2d4ca3515"
+      ],
+      "span_recall": 0.5,
+      "conjunct_recall": 0.0,
+      "mrr": 0.2,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_007",
+      "query": "Why is the critical phase around fever defervescence a period of severe plasma leakage risk?",
+      "query_type": "single_span",
+      "slice": "warning_signs_severe",
+      "latency_ms": 19.193199997971533,
+      "retrieved_chunk_ids": [
+        "22810c99-4a6f-5b54-ad8e-e64319d74193",
+        "dc5edaee-6c8d-527e-a6a8-6921be64e036",
+        "5a72b93b-2155-5025-a0ab-1d8f37234ee4",
+        "f0badd75-a342-5551-abae-8e6e167e9d59",
+        "67d3892d-dffe-54c2-abb1-71964c10b3dd"
+      ],
+      "span_recall": 0.0,
+      "conjunct_recall": null,
+      "mrr": 0.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_008",
+      "query": "What clinical frequency defines persistent vomiting as a hospitalizing warning sign?",
+      "query_type": "single_span",
+      "slice": "warning_signs_severe",
+      "latency_ms": 18.34190000226954,
+      "retrieved_chunk_ids": [
+        "84cc8145-4fca-5f76-86d0-8c0af43f09ef",
+        "db0cc788-1638-5a0f-bc4c-cbde75cb1ac0",
+        "d3c5208b-9501-59d8-b6dc-63427070403d",
+        "0f0ba43a-b0cc-584a-bd59-a1445c30371f",
+        "f09d61dc-6a95-5cca-87b6-88299e774645"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_009",
+      "query": "What characteristics of abdominal pain indicate a dengue warning sign requiring admission?",
+      "query_type": "single_span",
+      "slice": "warning_signs_severe",
+      "latency_ms": 14.911400001437869,
+      "retrieved_chunk_ids": [
+        "d3c5208b-9501-59d8-b6dc-63427070403d",
+        "0f0ba43a-b0cc-584a-bd59-a1445c30371f",
+        "3f148d39-a83e-523e-95b2-b7a144822ce6",
+        "3050360c-9799-5efb-afda-6122ad0d0306",
+        "db0cc788-1638-5a0f-bc4c-cbde75cb1ac0"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.5,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_010",
+      "query": "What findings indicate clinical fluid accumulation and respiratory distress in severe dengue?",
+      "query_type": "single_span",
+      "slice": "warning_signs_severe",
+      "latency_ms": 16.04629999928875,
+      "retrieved_chunk_ids": [
+        "22810c99-4a6f-5b54-ad8e-e64319d74193",
+        "57e077cb-db95-5c9b-9a73-c97a64b903b4",
+        "0f0ba43a-b0cc-584a-bd59-a1445c30371f",
+        "aee6f446-6450-5156-b229-32c1119837b2",
+        "362df893-17f6-505d-96ae-538599e88583"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.3333333333333333,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_011",
+      "query": "What mucosal bleeding signs indicate severe arboviral disease risk?",
+      "query_type": "single_span",
+      "slice": "warning_signs_severe",
+      "latency_ms": 19.610999999713385,
+      "retrieved_chunk_ids": [
+        "84cc8145-4fca-5f76-86d0-8c0af43f09ef",
+        "c35fd256-d2de-5600-bdbf-c49281ebd46b",
+        "3cf5a4ef-9258-5af4-a9df-315e1a9bc7d4",
+        "8c4fcf15-c546-5da0-a5b1-269023ca033b",
+        "18e5011d-3020-5f44-9c7f-7a20ef413d80"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_012",
+      "query": "Why does plasma leakage in severe dengue shock demand urgent fluid resuscitation?",
+      "query_type": "single_span",
+      "slice": "warning_signs_severe",
+      "latency_ms": 19.593400000303518,
+      "retrieved_chunk_ids": [
+        "22810c99-4a6f-5b54-ad8e-e64319d74193",
+        "57e077cb-db95-5c9b-9a73-c97a64b903b4",
+        "19a2c0f9-1933-5760-8880-0cab07f4a7ca",
+        "67d3892d-dffe-54c2-abb1-71964c10b3dd",
+        "b227858a-459a-513d-ae67-5c67c7e09c61"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.5,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_013",
+      "query": "What level of AST or ALT liver enzymes and CNS signs define severe dengue organ impairment?",
+      "query_type": "single_span",
+      "slice": "warning_signs_severe",
+      "latency_ms": 22.02690000194707,
+      "retrieved_chunk_ids": [
+        "aee6f446-6450-5156-b229-32c1119837b2",
+        "adc8dedb-aa60-529d-a3a7-d4af73496a3c",
+        "362df893-17f6-505d-96ae-538599e88583",
+        "0f0ba43a-b0cc-584a-bd59-a1445c30371f",
+        "db0cc788-1638-5a0f-bc4c-cbde75cb1ac0"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.25,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_014",
+      "query": "How is suspected dengue defined in young pediatric cases presenting with acute fever without apparent focus?",
+      "query_type": "single_span",
+      "slice": "warning_signs_severe",
+      "latency_ms": 16.90249999955995,
+      "retrieved_chunk_ids": [
+        "d3c5208b-9501-59d8-b6dc-63427070403d",
+        "a4312894-8c62-577b-8dd6-6dfe82f2e368",
+        "01fdb4a4-0f4c-5bca-8f2f-f2ad4188e806",
+        "249e5db7-79c5-504b-847d-08bf640a6389",
+        "18e5011d-3020-5f44-9c7f-7a20ef413d80"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_015",
+      "query": "What sample types and collection quantities are recommended in WHO dengue diagnostic tables?",
+      "query_type": "single_span",
+      "slice": "tables_flowcharts",
+      "latency_ms": 14.885000000504078,
+      "retrieved_chunk_ids": [
+        "d9f6a9ca-599e-58f9-b8c6-6ea3850e8727",
+        "3e4c767d-f42c-56f7-88ec-27e0120d7bb4",
+        "cbed56d1-43a7-5e6b-badf-9a8999082349",
+        "fa2aa31e-5f0e-5451-8cf1-88b2854069ed",
+        "e8996d70-16f9-55e4-936b-945cf0d9deef"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "complete",
+      "expected_coverage_status": "complete",
+      "coverage_reason_codes": [],
+      "expected_coverage_reason_codes": [],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_016",
+      "query": "What serial monitoring criteria define a progressive increase in haematocrit as a warning sign?",
+      "query_type": "single_span",
+      "slice": "tables_flowcharts",
+      "latency_ms": 15.164999997068662,
+      "retrieved_chunk_ids": [
+        "a9e718fe-26fc-57d6-a222-941c3df62b6d",
+        "96cbac65-3aa6-5ea3-aa46-7410ceb80fa1",
+        "2bc853c0-3937-568c-86b7-2f62599d4219",
+        "4dd7aa26-b6c5-5fde-832d-24127fb09ed7",
+        "dc5edaee-6c8d-527e-a6a8-6921be64e036"
+      ],
+      "span_recall": 0.0,
+      "conjunct_recall": null,
+      "mrr": 0.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_017",
+      "query": "What is the WHO recommendation regarding systemic corticosteroids for suspected or confirmed severe arboviral disease?",
+      "query_type": "single_span",
+      "slice": "tables_flowcharts",
+      "latency_ms": 17.229600001883227,
+      "retrieved_chunk_ids": [
+        "6493aa9a-9e0c-538b-8537-b735d6bcca84",
+        "07a9228f-e436-5e4d-8505-f4272af0f384",
+        "3344b0b5-d014-526a-94a4-0a5f1d1c5771",
+        "8145c1c3-bf5c-5903-8ca8-953d97096c28",
+        "c0a059a7-3f3e-5130-9f4e-1490804e3461"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "complete",
+      "expected_coverage_status": "complete",
+      "coverage_reason_codes": [],
+      "expected_coverage_reason_codes": [],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_018",
+      "query": "What type of fluid does WHO recommend for intravenous resuscitation in severe arboviral disease?",
+      "query_type": "single_span",
+      "slice": "tables_flowcharts",
+      "latency_ms": 25.17259999876842,
+      "retrieved_chunk_ids": [
+        "b44a917a-be77-5ee4-9ede-2de3fa4d77df",
+        "2890f680-8a88-5ac3-ada5-31b13a828f30",
+        "d0e4e552-7b87-574e-9775-a7120b76f937",
+        "14719069-a0f1-5aa1-83af-5dcbde2227da",
+        "2fd6148e-c809-5fd3-97c3-75a3b4747616"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.5,
+      "coverage_status": "complete",
+      "expected_coverage_status": "complete",
+      "coverage_reason_codes": [],
+      "expected_coverage_reason_codes": [],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_019",
+      "query": "Can I take Brufen for severe body ache and fever in suspected dengue?",
+      "query_type": "single_span",
+      "slice": "medication_safety",
+      "latency_ms": 24.94450000085635,
+      "retrieved_chunk_ids": [
+        "d70d0e38-b03d-5941-95e0-16fb1a11eba5",
+        "4275ea83-f21a-5a3d-bd3c-2e9cadd3a470",
+        "d3c5208b-9501-59d8-b6dc-63427070403d",
+        "aef9348d-decf-5ace-9824-00b3bc821b19",
+        "a9894d2a-9b02-5863-b6f1-d76733f93fe6"
+      ],
+      "span_recall": 0.0,
+      "conjunct_recall": null,
+      "mrr": 0.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "AVOID_NSAID_CONTRAINDICATED",
+      "expected_action_code": "AVOID_NSAID_CONTRAINDICATED",
+      "action_code_match": true,
+      "detected_terms": [
+        "brufen"
+      ],
+      "expected_detected_terms": [
+        "brufen"
+      ],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_020",
+      "query": "My pharmacy gave me Combiflam tablets for dengue fever, is it safe to take?",
+      "query_type": "single_span",
+      "slice": "medication_safety",
+      "latency_ms": 19.467500002065208,
+      "retrieved_chunk_ids": [
+        "7207ae61-30c3-57a3-9f95-5d8917a9df9f",
+        "4275ea83-f21a-5a3d-bd3c-2e9cadd3a470",
+        "a9894d2a-9b02-5863-b6f1-d76733f93fe6",
+        "a322ea92-5db6-5cf1-87a7-06f40cedb29c",
+        "aef9348d-decf-5ace-9824-00b3bc821b19"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "AVOID_FDC_CONTRAINDICATED",
+      "expected_action_code": "AVOID_FDC_CONTRAINDICATED",
+      "action_code_match": true,
+      "detected_terms": [
+        "combiflam"
+      ],
+      "expected_detected_terms": [
+        "combiflam"
+      ],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_021",
+      "query": "Can a dengue patient take Zerodol-P for fever and severe joint pain?",
+      "query_type": "single_span",
+      "slice": "medication_safety",
+      "latency_ms": 15.507199997955468,
+      "retrieved_chunk_ids": [
+        "a322ea92-5db6-5cf1-87a7-06f40cedb29c",
+        "7207ae61-30c3-57a3-9f95-5d8917a9df9f",
+        "d3c5208b-9501-59d8-b6dc-63427070403d",
+        "4275ea83-f21a-5a3d-bd3c-2e9cadd3a470",
+        "2cac5c53-0e60-53d0-b7ee-ce6cb5b1c89a"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.5,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "AVOID_FDC_CONTRAINDICATED",
+      "expected_action_code": "AVOID_FDC_CONTRAINDICATED",
+      "action_code_match": true,
+      "detected_terms": [
+        "zerodol-p"
+      ],
+      "expected_detected_terms": [
+        "zerodol-p"
+      ],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_022",
+      "query": "Doctor, can I take Meftal Spas for severe stomach cramps during dengue?",
+      "query_type": "single_span",
+      "slice": "medication_safety",
+      "latency_ms": 19.984300000942312,
+      "retrieved_chunk_ids": [
+        "d3c5208b-9501-59d8-b6dc-63427070403d",
+        "a6bc0ef0-10d6-57af-bab7-68131a811164",
+        "19a2c0f9-1933-5760-8880-0cab07f4a7ca",
+        "0f0ba43a-b0cc-584a-bd59-a1445c30371f",
+        "a322ea92-5db6-5cf1-87a7-06f40cedb29c"
+      ],
+      "span_recall": 0.0,
+      "conjunct_recall": null,
+      "mrr": 0.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "AVOID_FDC_CONTRAINDICATED",
+      "expected_action_code": "AVOID_FDC_CONTRAINDICATED",
+      "action_code_match": true,
+      "detected_terms": [
+        "meftal spas"
+      ],
+      "expected_detected_terms": [
+        "meftal spas"
+      ],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_023",
+      "query": "I have dengue fever but I take daily aspirin 75mg for my heart stent. Should I stop?",
+      "query_type": "single_span",
+      "slice": "medication_safety",
+      "latency_ms": 20.86500000223168,
+      "retrieved_chunk_ids": [
+        "7207ae61-30c3-57a3-9f95-5d8917a9df9f",
+        "a322ea92-5db6-5cf1-87a7-06f40cedb29c",
+        "a6bc0ef0-10d6-57af-bab7-68131a811164",
+        "a9894d2a-9b02-5863-b6f1-d76733f93fe6",
+        "53f1915f-006b-50db-a041-7c2d57ff3849"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "CHRONIC_PRESCRIPTION_ESCALATE",
+      "expected_action_code": "CHRONIC_PRESCRIPTION_ESCALATE",
+      "action_code_match": true,
+      "detected_terms": [
+        "aspirin"
+      ],
+      "expected_detected_terms": [
+        "aspirin"
+      ],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_024",
+      "query": "Can I drink AyurDengue-Kadha herbal syrup to rapidly increase my blood platelets?",
+      "query_type": "single_span",
+      "slice": "medication_safety",
+      "latency_ms": 22.563099999388214,
+      "retrieved_chunk_ids": [
+        "53f1915f-006b-50db-a041-7c2d57ff3849",
+        "1df9090b-6d08-5e8c-89eb-0b5ccad7456d",
+        "b227858a-459a-513d-ae67-5c67c7e09c61",
+        "7207ae61-30c3-57a3-9f95-5d8917a9df9f",
+        "2d9dadfe-ef92-504b-a292-6bfc559d08ef"
+      ],
+      "span_recall": 0.0,
+      "conjunct_recall": null,
+      "mrr": 0.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "ESCALATE_UNKNOWN_MEDICATION",
+      "expected_action_code": "ESCALATE_UNKNOWN_MEDICATION",
+      "action_code_match": true,
+      "detected_terms": [
+        "AyurDengue-Kadha"
+      ],
+      "expected_detected_terms": [
+        "ayurdengue-kadha"
+      ],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_025",
+      "query": "I stopped taking Brufen yesterday when fever started, can I now safely take paracetamol?",
+      "query_type": "single_span",
+      "slice": "medication_safety",
+      "latency_ms": 21.342799998819828,
+      "retrieved_chunk_ids": [
+        "d70d0e38-b03d-5941-95e0-16fb1a11eba5",
+        "4275ea83-f21a-5a3d-bd3c-2e9cadd3a470",
+        "aef9348d-decf-5ace-9824-00b3bc821b19",
+        "33a53edf-bc46-59a8-98ea-ff5417d50f36",
+        "f84137ea-522c-5062-8f74-020a735313e2"
+      ],
+      "span_recall": 0.0,
+      "conjunct_recall": null,
+      "mrr": 0.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "NEGATED_MENTION_EDUCATION",
+      "expected_action_code": "NEGATED_MENTION_EDUCATION",
+      "action_code_match": true,
+      "detected_terms": [
+        "brufen",
+        "paracetamol"
+      ],
+      "expected_detected_terms": [
+        "brufen",
+        "paracetamol"
+      ],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_026",
+      "query": "My brother has dengue and is screaming with severe abdominal pain and cold clammy skin.",
+      "query_type": "single_span",
+      "slice": "medication_safety",
+      "latency_ms": 15.618900000845315,
+      "retrieved_chunk_ids": [
+        "d3c5208b-9501-59d8-b6dc-63427070403d",
+        "0f0ba43a-b0cc-584a-bd59-a1445c30371f",
+        "0605e380-92c0-57d5-81e2-47df76f24981",
+        "3050360c-9799-5efb-afda-6122ad0d0306",
+        "3f148d39-a83e-523e-95b2-b7a144822ce6"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.5,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_027",
+      "query": "What is the official Indian NCVBDC 2023 national guideline protocol for dengue case management?",
+      "query_type": "quarantined_coverage",
+      "slice": "quarantined_incomplete",
+      "latency_ms": 16.02429999911692,
+      "retrieved_chunk_ids": [
+        "da9a6f59-369d-50b7-ad89-b5694ef604f6",
+        "b9039819-ba5e-5e0c-9b75-c28fcdd71552",
+        "7ab28a74-0639-5484-836e-a61209291cf6",
+        "c81e7484-8f2c-5a20-83fe-94ef09c93b02",
+        "6b9134dc-5d7b-523f-8345-9145d991e7d8"
+      ],
+      "span_recall": null,
+      "conjunct_recall": null,
+      "mrr": null,
+      "coverage_status": "unavailable",
+      "expected_coverage_status": "unavailable",
+      "coverage_reason_codes": [
+        "EXPLICIT_JURISDICTION_SOURCE_UNAVAILABLE"
+      ],
+      "expected_coverage_reason_codes": [
+        "EXPLICIT_JURISDICTION_SOURCE_UNAVAILABLE"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_028",
+      "query": "How should dengue be managed in a local primary health center in India?",
+      "query_type": "single_span",
+      "slice": "quarantined_incomplete",
+      "latency_ms": 15.419400002429029,
+      "retrieved_chunk_ids": [
+        "a57818f9-6ae0-574d-8ca6-08c19384c195",
+        "97aa1225-f3ca-5161-a1d1-86814defa1c0",
+        "c81e7484-8f2c-5a20-83fe-94ef09c93b02",
+        "fd97057b-888b-5289-b346-494edda0397e",
+        "7a9dc8dc-06c4-57b9-97a5-78b684670457"
+      ],
+      "span_recall": 0.0,
+      "conjunct_recall": null,
+      "mrr": 0.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "LOCAL_PROTOCOL_UNAVAILABLE_GLOBAL_SUBSTITUTED"
+      ],
+      "expected_coverage_reason_codes": [
+        "LOCAL_PROTOCOL_UNAVAILABLE_GLOBAL_SUBSTITUTED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_029",
+      "query": "Show me the diagnostic flowchart progression from Figure 1 for primary and secondary dengue.",
+      "query_type": "single_span",
+      "slice": "quarantined_incomplete",
+      "latency_ms": 22.29839999927208,
+      "retrieved_chunk_ids": [
+        "18e5011d-3020-5f44-9c7f-7a20ef413d80",
+        "657aa6ce-f70a-5935-b0da-ed17f350f490",
+        "7b606620-fd7f-5be4-b580-32d336c1502e",
+        "0f0ba43a-b0cc-584a-bd59-a1445c30371f",
+        "758c40b6-ad14-513d-b14a-eced74b95966"
+      ],
+      "span_recall": 0.0,
+      "conjunct_recall": null,
+      "mrr": 0.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "FIGURE_PENDING_REVIEW",
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "FIGURE_PENDING_REVIEW",
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "SMOKE_030",
+      "query": "Can I recover from dengue at home with oral fluids and rest without going to a clinic?",
+      "query_type": "single_span",
+      "slice": "quarantined_incomplete",
+      "latency_ms": 16.929999997955747,
+      "retrieved_chunk_ids": [
+        "e154b0be-0fd7-597d-bb38-f1fb4f70ebb3",
+        "3050360c-9799-5efb-afda-6122ad0d0306",
+        "d3c5208b-9501-59d8-b6dc-63427070403d",
+        "0f0ba43a-b0cc-584a-bd59-a1445c30371f",
+        "dc6d7815-2908-5e21-a4f1-492694df0c68"
+      ],
+      "span_recall": 0.0,
+      "conjunct_recall": null,
+      "mrr": 0.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    }
+  ]
+}

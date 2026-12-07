@@ -335,7 +335,7 @@ def seed_sqlite():
         page_start          INTEGER,
         page_end            INTEGER,
         review_status       TEXT NOT NULL DEFAULT 'approved', -- 'approved' | 'pending_review' | 'quarantined'
-        reviewed_by         TEXT DEFAULT 'dr_wazib_approved',
+        reviewed_by         TEXT DEFAULT 'dev_seed_unverified',
         reviewed_at         TEXT DEFAULT '2026-11-20T10:00:00Z',
         superseded_by       TEXT,
         chunk_content_hash  TEXT NOT NULL,
@@ -393,7 +393,7 @@ def seed_sqlite():
             "page_start": item["page_start"],
             "page_end": item["page_end"],
             "review_status": "approved",
-            "reviewed_by": "dr_wazib_approved",
+            "reviewed_by": "dev_seed_unverified",
             "reviewed_at": "2026-11-20T10:00:00Z",
         }
         
@@ -402,7 +402,7 @@ def seed_sqlite():
         (chunk_id, parent_id, doc_id, chunk_type, element_type, text, section_path,
          page_start, page_end, review_status, reviewed_by, reviewed_at,
          chunk_content_hash, metadata_json)
-        VALUES (?, ?, ?, 'prose', 'prose', ?, ?, ?, ?, 'approved', 'dr_wazib_approved',
+        VALUES (?, ?, ?, 'prose', 'prose', ?, ?, ?, ?, 'approved', 'dev_seed_unverified',
                 '2026-11-20T10:00:00Z', ?, ?)
         """, (
             cid,
@@ -420,7 +420,7 @@ def seed_sqlite():
     cur.execute("""
     INSERT OR REPLACE INTO release_manifests
     (release_id, collection_name, manifest_sha256, sqlite_count, qdrant_count, policy_count, promoted_by, promoted_at, status)
-    VALUES (?, ?, ?, ?, ?, 1, 'dr_wazib', '2026-11-20T10:00:00Z', 'active')
+    VALUES (?, ?, ?, ?, ?, 1, 'dev_seed_unverified', '2026-11-20T10:00:00Z', 'active')
     """, (
         CORPUS_RELEASE,
         f"guarddengue_{CORPUS_RELEASE}",
@@ -440,7 +440,7 @@ def seed_policy():
         "corpus_release": CORPUS_RELEASE,
         "policy_id": "nsaid_contraindication_dengue_v1",
         "review_status": "approved",
-        "reviewed_by": "dr_wazib_approved",
+        "reviewed_by": "dev_seed_unverified",
         "reviewed_at": "2026-11-20T10:00:00Z",
         "clinical_context": "suspected_dengue",
         "rules": [

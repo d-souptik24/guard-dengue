@@ -12,6 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
 from app.core.config import settings
+from app.core.telemetry import init_telemetry
 from app.api.routes import router as api_router
 
 logger = logging.getLogger("guarddengue")
@@ -21,6 +22,11 @@ async def lifespan(app: FastAPI):
     logger.info(f"Starting {settings.APP_NAME} v{settings.APP_VERSION}")
     logger.info(f"Corpus Release: {settings.CORPUS_RELEASE}")
     logger.info(f"SLM Provider: {settings.SLM_PROVIDER}")
+    init_telemetry(
+        settings.ENABLE_PHOENIX_TRACING,
+        settings.PHOENIX_COLLECTOR_ENDPOINT,
+        settings.PHOENIX_PROJECT_NAME,
+    )
     yield
     logger.info(f"Shutting down {settings.APP_NAME}")
 

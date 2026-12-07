@@ -154,24 +154,44 @@ export default function AboutPage() {
             {/* Official Practice Guidelines */}
             <div className="space-y-2">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-wb-teal-evidence block">
-                {isBn ? 'অনুমোদিত ক্লিনিক্যাল প্রোটোকল' : 'Statutory Clinical Protocols'}
+                {isBn ? 'নির্দেশিকা সূত্র' : 'Guideline Sources'}
               </span>
               <ul className="text-xs sm:text-sm text-slate-700 space-y-2">
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-wb-teal-evidence mt-1.5 shrink-0" aria-hidden="true" />
-                  <span>World Health Organization (WHO) Dengue Guidelines (2024)</span>
+                <li className="flex items-start justify-between gap-2">
+                  <div className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-wb-teal-evidence mt-1.5 shrink-0" aria-hidden="true" />
+                    <span>World Health Organization (WHO) Dengue Guidelines (2025)</span>
+                  </div>
+                  <span className="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">
+                    {isBn ? 'সক্রিয়' : 'Active'}
+                  </span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-wb-teal-evidence mt-1.5 shrink-0" aria-hidden="true" />
-                  <span>Indian Council of Medical Research (ICMR) Laboratory Protocol</span>
+                <li className="flex items-start justify-between gap-2 text-slate-500">
+                  <div className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-slate-300 mt-1.5 shrink-0" aria-hidden="true" />
+                    <span>Indian Council of Medical Research (ICMR) Laboratory Protocol</span>
+                  </div>
+                  <span className="shrink-0 text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                    {isBn ? 'পরিকল্পিত / পর্যালোচনাধীন' : 'Planned / pending review'}
+                  </span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-wb-teal-evidence mt-1.5 shrink-0" aria-hidden="true" />
-                  <span>National Center for Vector Borne Diseases Control (NCVBDC)</span>
+                <li className="flex items-start justify-between gap-2 text-slate-500">
+                  <div className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-slate-300 mt-1.5 shrink-0" aria-hidden="true" />
+                    <span>National Center for Vector Borne Diseases Control (NCVBDC)</span>
+                  </div>
+                  <span className="shrink-0 text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                    {isBn ? 'পরিকল্পিত / পর্যালোচনাধীন' : 'Planned / pending review'}
+                  </span>
                 </li>
-                <li className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-wb-teal-evidence mt-1.5 shrink-0" aria-hidden="true" />
-                  <span>Dept. of Health & Family Welfare, Govt. of West Bengal</span>
+                <li className="flex items-start justify-between gap-2 text-slate-500">
+                  <div className="flex items-start gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-slate-300 mt-1.5 shrink-0" aria-hidden="true" />
+                    <span>Dept. of Health & Family Welfare, Govt. of West Bengal</span>
+                  </div>
+                  <span className="shrink-0 text-[10px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                    {isBn ? 'পরিকল্পিত / পর্যালোচনাধীন' : 'Planned / pending review'}
+                  </span>
                 </li>
               </ul>
             </div>
