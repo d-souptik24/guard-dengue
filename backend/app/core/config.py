@@ -19,23 +19,11 @@ class Settings(BaseSettings):
     DATA_DIR: Path = BACKEND_ROOT / "data"
     STATIC_DIR: Path = BACKEND_ROOT / "static"
     
-    # Knowledge pipeline storage paths (prioritizing verified extracted stores)
+    # Knowledge pipeline storage paths (fail-closed on extracted stores)
     KNOWLEDGE_DIR: Path = BACKEND_ROOT / "knowledge_pipeline" / "extracted"
-    SQLITE_DB_PATH: Path = (
-        KNOWLEDGE_DIR / "guarddengue_chunks.db"
-        if (KNOWLEDGE_DIR / "guarddengue_chunks.db").exists()
-        else DATA_DIR / "guarddengue_chunks.db"
-    )
-    QDRANT_STORAGE_DIR: Path = (
-        KNOWLEDGE_DIR / "qdrant_local"
-        if (KNOWLEDGE_DIR / "qdrant_local").exists()
-        else DATA_DIR / "qdrant_storage"
-    )
-    POLICY_FILE_PATH: Path = (
-        KNOWLEDGE_DIR / "safety_policy_v0.1-dev.json"
-        if (KNOWLEDGE_DIR / "safety_policy_v0.1-dev.json").exists()
-        else DATA_DIR / "safety_policy_v0.1-dev.json"
-    )
+    SQLITE_DB_PATH: Path = KNOWLEDGE_DIR / "guarddengue_chunks.db"
+    QDRANT_STORAGE_DIR: Path = KNOWLEDGE_DIR / "qdrant_local"
+    POLICY_FILE_PATH: Path = KNOWLEDGE_DIR / "safety_policy_v0.1-dev.json"
     QDRANT_COLLECTION: str = "guarddengue_v0.1-dev"
     RETRIEVAL_MODE: Literal["dense", "hybrid"] = "dense"
     HYBRID_PREFETCH_LIMIT: int = 20
@@ -49,7 +37,12 @@ class Settings(BaseSettings):
     # Model serving settings
     SLM_PROVIDER: str = "mock"  # "mock" | "local" | "api"
     SLM_MODEL_NAME: str = "Ministral-3B-Medical-v1"
-    
+
+    # Observability (Arize Phoenix / OpenTelemetry)
+    ENABLE_PHOENIX_TRACING: bool = False
+    PHOENIX_COLLECTOR_ENDPOINT: str = "http://localhost:6006/v1/traces"
+    PHOENIX_PROJECT_NAME: str = "guard-dengue"
+
     # CORS
     CORS_ORIGINS: list[str] = [
         "http://localhost:5173",

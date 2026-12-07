@@ -105,7 +105,7 @@ def test_create_evaluation_adapter_clinical_query():
     
     # Metadata assertions
     assert result["release_manifest_hash"] == "cc71167cc2255d7cd5958d16c76b630ed894af007843f62dc42674ad2eb0a9ed"
-    assert result["safety_policy_hash"] == "10bc393f33771f3df1a61a428d4103ca761bebe65b64b8ba80f210a97595df66"
+    assert result["safety_policy_hash"] == "667535e52edfc22bd82f3a3c6674bebe276183d6482384c939a1c179520b60bf"
     assert result["embedding_model"] == "BAAI/bge-small-en-v1.5"
 
     # Clinical query should have None medication analysis
