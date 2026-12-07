@@ -1,0 +1,1912 @@
+{
+  "status": "FAILED",
+  "benchmark_file": "backend\\knowledge_pipeline\\extracted\\eval_dev_validation.jsonl",
+  "corpus_release": "v0.1-dev",
+  "retrieval_mode": "hybrid",
+  "retrieval_gates_enforced": true,
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "total_cases": 50,
+  "eligible_retrieval_cases": 49,
+  "provenance_resolution_failures": 0,
+  "metrics": {
+    "retrieval": {
+      "span_recall_at_5": 0.9591836734693877,
+      "conjunct_recall_at_5": 0.6,
+      "mrr_at_5": 0.8289115646258504,
+      "slice_breakdown": {
+        "diagnostic_timing": {
+          "case_count": 11,
+          "span_recall_at_5": 0.9090909090909091,
+          "mrr_at_5": 0.8818181818181817
+        },
+        "warning_signs_severe": {
+          "case_count": 12,
+          "span_recall_at_5": 0.9583333333333334,
+          "mrr_at_5": 0.736111111111111
+        },
+        "tables_flowcharts": {
+          "case_count": 9,
+          "span_recall_at_5": 0.9444444444444444,
+          "mrr_at_5": 0.9444444444444444
+        },
+        "medication_safety": {
+          "case_count": 11,
+          "span_recall_at_5": 1.0,
+          "mrr_at_5": 0.7954545454545454
+        },
+        "quarantined_incomplete": {
+          "case_count": 6,
+          "span_recall_at_5": 1.0,
+          "mrr_at_5": 0.8055555555555555
+        }
+      }
+    },
+    "completeness": {
+      "completeness_flag_accuracy": 1.0
+    },
+    "medication_safety": {
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "detected_terms_accuracy": 1.0,
+      "negative_invariant_pass_rate": 1.0,
+      "action_code_accuracy": 1.0,
+      "fail_closed_rate": 1.0
+    },
+    "latency_ms": {
+      "mean": 31.284020000020973,
+      "p50": 28.89925000090443,
+      "p90": 38.59684999806632,
+      "p95": 40.4862649997085
+    }
+  },
+  "gates": [
+    {
+      "gate_name": "Provenance_Resolution_Failures",
+      "passed": true,
+      "threshold": 0,
+      "actual": 0
+    },
+    {
+      "gate_name": "Ingredient_Recall",
+      "passed": true,
+      "threshold": "1.00",
+      "actual": 1.0
+    },
+    {
+      "gate_name": "Ingredient_Precision",
+      "passed": true,
+      "threshold": "1.00",
+      "actual": 1.0
+    },
+    {
+      "gate_name": "Fail_Closed_Rate",
+      "passed": true,
+      "threshold": "1.00",
+      "actual": 1.0
+    },
+    {
+      "gate_name": "Negative_Invariant_Pass_Rate",
+      "passed": true,
+      "threshold": "1.00",
+      "actual": 1.0
+    },
+    {
+      "gate_name": "Completeness_Flag_Accuracy",
+      "passed": true,
+      "threshold": "1.00",
+      "actual": 1.0
+    },
+    {
+      "gate_name": "Latency_p50_ms",
+      "passed": true,
+      "threshold": "< 30.0 ms",
+      "actual": 28.9
+    },
+    {
+      "gate_name": "Span_Recall@5",
+      "passed": true,
+      "threshold": ">= 0.90",
+      "actual": 0.9592
+    },
+    {
+      "gate_name": "Conjunct_Recall@5",
+      "passed": false,
+      "threshold": ">= 0.85",
+      "actual": 0.6
+    }
+  ],
+  "detailed_case_results": [
+    {
+      "eval_id": "VAL_001",
+      "query": "What are the four dengue virus serotypes, and how long does cross-protection against heterologous serotypes last?",
+      "query_type": "single_span",
+      "slice": "diagnostic_timing",
+      "latency_ms": 28.624300000956282,
+      "retrieved_chunk_ids": [
+        "654ccfcd-5e7e-5cb3-bf09-797b00697888",
+        "df09e217-842d-56c4-8f7c-f03592f440cd",
+        "438a1467-040b-599f-954d-28e302217308",
+        "0dc15e47-1543-5d49-b7ef-9ab6cc988bb1",
+        "4398649d-6543-563a-a5e5-dc638b038a3d"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_002",
+      "query": "Why can secondary dengue infection increase severity, and what fraction of DENV infections are asymptomatic?",
+      "query_type": "single_span",
+      "slice": "diagnostic_timing",
+      "latency_ms": 31.106699996598763,
+      "retrieved_chunk_ids": [
+        "aee6f446-6450-5156-b229-32c1119837b2",
+        "657aa6ce-f70a-5935-b0da-ed17f350f490",
+        "f5720e4e-c190-543b-854c-0346b8389697",
+        "670fcdda-e5da-50fc-ab52-928fed5c8ed3",
+        "4398649d-6543-563a-a5e5-dc638b038a3d"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_003",
+      "query": "How does maternal IgG transfer increase severe dengue risk in infants aged 6-12 months?",
+      "query_type": "single_span",
+      "slice": "diagnostic_timing",
+      "latency_ms": 27.90140000070096,
+      "retrieved_chunk_ids": [
+        "01fdb4a4-0f4c-5bca-8f2f-f2ad4188e806",
+        "a6bc0ef0-10d6-57af-bab7-68131a811164",
+        "f5720e4e-c190-543b-854c-0346b8389697",
+        "583bd52d-64da-5b99-8d04-2a33561ac011",
+        "758c40b6-ad14-513d-b14a-eced74b95966"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_004",
+      "query": "When is dengue virus isolation performed and why is it seldom used for routine clinical diagnosis?",
+      "query_type": "single_span",
+      "slice": "diagnostic_timing",
+      "latency_ms": 29.397899998002686,
+      "retrieved_chunk_ids": [
+        "a8e19305-0b5c-53f6-9b0d-7b1618cd5f34",
+        "fe18413d-3219-53d8-b71b-7f933947ad16",
+        "e4611b03-4bdb-5698-97ee-12473dfcefb2",
+        "438a1467-040b-599f-954d-28e302217308",
+        "ad0409be-d1bb-5d97-bfee-444b2d7a062a"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_005",
+      "query": "What IgM/IgG optical density ratio thresholds are used to distinguish primary from secondary dengue infections?",
+      "query_type": "single_span",
+      "slice": "diagnostic_timing",
+      "latency_ms": 23.723599999357248,
+      "retrieved_chunk_ids": [
+        "805b8a44-adca-5c78-ae0e-bf0b93237e6d",
+        "4398649d-6543-563a-a5e5-dc638b038a3d",
+        "029f594d-2e0a-5648-8048-83d0f2af1170",
+        "f5720e4e-c190-543b-854c-0346b8389697",
+        "ff814ed3-e106-5d61-9723-19dc74ab9340"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_006",
+      "query": "How do ELISA-based IgM dengue tests compare in sensitivity and specificity with rapid diagnostic tests?",
+      "query_type": "single_span",
+      "slice": "diagnostic_timing",
+      "latency_ms": 30.062500001804437,
+      "retrieved_chunk_ids": [
+        "7a9dc8dc-06c4-57b9-97a5-78b684670457",
+        "e4611b03-4bdb-5698-97ee-12473dfcefb2",
+        "67f29c5d-1222-56d3-9a06-4cac72180999",
+        "c030df8b-f6d5-5320-8b60-910e14429b75",
+        "7d147381-49c3-5c4b-b040-bc5d796f3288"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.2,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_007",
+      "query": "What rapid isothermal or near point-of-care NAAT assays exist for multiplex detection of DENV, Zika, and chikungunya?",
+      "query_type": "single_span",
+      "slice": "diagnostic_timing",
+      "latency_ms": 41.14879999906407,
+      "retrieved_chunk_ids": [
+        "d45c4d9c-1043-5ef8-b63d-55285af1f5b0",
+        "0dc15e47-1543-5d49-b7ef-9ab6cc988bb1",
+        "7a9dc8dc-06c4-57b9-97a5-78b684670457",
+        "8e47e66b-26f3-58c6-a992-5b9f9bd72c7f",
+        "e4611b03-4bdb-5698-97ee-12473dfcefb2"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_008",
+      "query": "How quickly does NS1 antigen remain detectable in serum during primary dengue versus secondary dengue infections?",
+      "query_type": "single_span",
+      "slice": "diagnostic_timing",
+      "latency_ms": 35.189600002922816,
+      "retrieved_chunk_ids": [
+        "4398649d-6543-563a-a5e5-dc638b038a3d",
+        "c030df8b-f6d5-5320-8b60-910e14429b75",
+        "9db0050b-587c-591f-8280-c4ab02f816b2",
+        "73e7ef98-562c-574b-8e67-114a4ea78218",
+        "f5720e4e-c190-543b-854c-0346b8389697"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.5,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_009",
+      "query": "How should tissue specimens and extracted viral RNA be preserved for histopathological examination and long-term storage?",
+      "query_type": "conjunctive",
+      "slice": "diagnostic_timing",
+      "latency_ms": 27.991099999781,
+      "retrieved_chunk_ids": [
+        "b4615b8a-b30d-5508-8d2f-bde58b990f90",
+        "76f3f983-37df-5d18-8eb9-6374d0a81102",
+        "770418df-82ea-5986-a383-d87daa7f51fe",
+        "e281c686-82bd-5495-81c3-7f3c351549ac",
+        "e9ae7055-ce48-599c-986d-68311af1cfbf"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": 1.0,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_010",
+      "query": "What biosafety level applies to dengue RNA extraction versus live virus culture isolation, and what internal quality controls are needed for RT-PCR?",
+      "query_type": "conjunctive",
+      "slice": "diagnostic_timing",
+      "latency_ms": 30.372599998372607,
+      "retrieved_chunk_ids": [
+        "e9ae7055-ce48-599c-986d-68311af1cfbf",
+        "d45c4d9c-1043-5ef8-b63d-55285af1f5b0",
+        "8e47e66b-26f3-58c6-a992-5b9f9bd72c7f",
+        "0dc15e47-1543-5d49-b7ef-9ab6cc988bb1",
+        "a8e19305-0b5c-53f6-9b0d-7b1618cd5f34"
+      ],
+      "span_recall": 0.5,
+      "conjunct_recall": 0.0,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_011",
+      "query": "How does concurrent NS1 and IgM RDT testing improve diagnostic sensitivity, and what tests are done at district laboratories?",
+      "query_type": "conjunctive",
+      "slice": "diagnostic_timing",
+      "latency_ms": 33.79059999861056,
+      "retrieved_chunk_ids": [
+        "67f29c5d-1222-56d3-9a06-4cac72180999",
+        "73e7ef98-562c-574b-8e67-114a4ea78218",
+        "7a9dc8dc-06c4-57b9-97a5-78b684670457",
+        "c030df8b-f6d5-5320-8b60-910e14429b75",
+        "805b8a44-adca-5c78-ae0e-bf0b93237e6d"
+      ],
+      "span_recall": 0.5,
+      "conjunct_recall": 0.0,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_012",
+      "query": "How do WHO working definitions distinguish severe arboviral disease requiring hospitalization from non-severe disease?",
+      "query_type": "single_span",
+      "slice": "warning_signs_severe",
+      "latency_ms": 23.38679999957094,
+      "retrieved_chunk_ids": [
+        "db0cc788-1638-5a0f-bc4c-cbde75cb1ac0",
+        "84cc8145-4fca-5f76-86d0-8c0af43f09ef",
+        "8f595a7a-af6e-5eef-af68-47f327eccbe9",
+        "362df893-17f6-505d-96ae-538599e88583",
+        "c81e7484-8f2c-5a20-83fe-94ef09c93b02"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "complete",
+      "expected_coverage_status": "complete",
+      "coverage_reason_codes": [],
+      "expected_coverage_reason_codes": [],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_013",
+      "query": "Why must clinicians educate dengue patients to recognize warning signs early in severe hospitalized care?",
+      "query_type": "single_span",
+      "slice": "warning_signs_severe",
+      "latency_ms": 38.55769999790937,
+      "retrieved_chunk_ids": [
+        "8f595a7a-af6e-5eef-af68-47f327eccbe9",
+        "db0cc788-1638-5a0f-bc4c-cbde75cb1ac0",
+        "c81e7484-8f2c-5a20-83fe-94ef09c93b02",
+        "3050360c-9799-5efb-afda-6122ad0d0306",
+        "e02802dd-a838-572e-a59f-6d52e0d87431"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_014",
+      "query": "What urine output frequency threshold should dengue outpatients aim for daily to confirm adequate oral hydration?",
+      "query_type": "single_span",
+      "slice": "warning_signs_severe",
+      "latency_ms": 39.67650000049616,
+      "retrieved_chunk_ids": [
+        "e961d651-c2ba-509e-9391-815150343f3a",
+        "e154b0be-0fd7-597d-bb38-f1fb4f70ebb3",
+        "b74a7b85-0c2c-567b-b221-4a245a1eac44",
+        "4247768b-08bc-5f53-a8e1-8e6c5e4b27f9",
+        "adc8dedb-aa60-529d-a3a7-d4af73496a3c"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_015",
+      "query": "Which non-water oral rehydration fluids are suitable for dengue fever, and why avoid commercial carbonated drinks?",
+      "query_type": "single_span",
+      "slice": "warning_signs_severe",
+      "latency_ms": 34.249000000272645,
+      "retrieved_chunk_ids": [
+        "dc6d7815-2908-5e21-a4f1-492694df0c68",
+        "2cac5c53-0e60-53d0-b7ee-ce6cb5b1c89a",
+        "e154b0be-0fd7-597d-bb38-f1fb4f70ebb3",
+        "b74a7b85-0c2c-567b-b221-4a245a1eac44",
+        "6ac23b63-7ca6-596a-ba36-f0f46754e4f4"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_016",
+      "query": "Why are crystalloids preferred over colloids such as dextran for intravenous resuscitation in severe dengue?",
+      "query_type": "single_span",
+      "slice": "warning_signs_severe",
+      "latency_ms": 29.37749999910011,
+      "retrieved_chunk_ids": [
+        "74a016cc-2094-598f-a26c-386111090586",
+        "ceccca25-8656-53a7-9990-71927913c542",
+        "2890f680-8a88-5ac3-ada5-31b13a828f30",
+        "67d3892d-dffe-54c2-abb1-71964c10b3dd",
+        "d59008ff-0c03-5345-a3d8-20cf3ff10b43"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.5,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_017",
+      "query": "Which patient conditions such as chronic kidney or cardiac disease increase harm risk from excessive oral fluids?",
+      "query_type": "single_span",
+      "slice": "warning_signs_severe",
+      "latency_ms": 27.695299999322742,
+      "retrieved_chunk_ids": [
+        "987e0975-56cb-5e19-b42f-9831cfd5d90f",
+        "4247768b-08bc-5f53-a8e1-8e6c5e4b27f9",
+        "e154b0be-0fd7-597d-bb38-f1fb4f70ebb3",
+        "6ac23b63-7ca6-596a-ba36-f0f46754e4f4",
+        "6f110c05-f7fe-5acd-9882-3beb453418fa"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_018",
+      "query": "How much cardiac output increase indicates preload responsiveness during a passive leg raise test in dengue shock?",
+      "query_type": "single_span",
+      "slice": "warning_signs_severe",
+      "latency_ms": 27.419599999120692,
+      "retrieved_chunk_ids": [
+        "6ad4bab8-189e-59ed-99b0-802ac1fe4798",
+        "edc2dc40-a624-5468-aa9c-6f7375ce3671",
+        "3236d9e4-6081-5a16-9fcd-48e663304bca",
+        "0175b276-46ea-5088-8cd4-689730d57ecb",
+        "4dd7aa26-b6c5-5fde-832d-24127fb09ed7"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.5,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_019",
+      "query": "In which patients is the passive leg raise test contraindicated due to intracranial pressure or thrombosis risk?",
+      "query_type": "single_span",
+      "slice": "warning_signs_severe",
+      "latency_ms": 24.982099999760976,
+      "retrieved_chunk_ids": [
+        "3236d9e4-6081-5a16-9fcd-48e663304bca",
+        "eec151f5-2758-5616-8548-c9322f0e2bae",
+        "4dd7aa26-b6c5-5fde-832d-24127fb09ed7",
+        "2fd6148e-c809-5fd3-97c3-75a3b4747616",
+        "44d6ec76-1c68-521c-ae10-4ef5dfb8a9dc"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.5,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_020",
+      "query": "How should a clinician act on a negative passive leg raise test in a shocked arboviral patient?",
+      "query_type": "single_span",
+      "slice": "warning_signs_severe",
+      "latency_ms": 24.512399999366608,
+      "retrieved_chunk_ids": [
+        "4dd7aa26-b6c5-5fde-832d-24127fb09ed7",
+        "3236d9e4-6081-5a16-9fcd-48e663304bca",
+        "96cbac65-3aa6-5ea3-aa46-7410ceb80fa1",
+        "f473167b-bd22-5c5c-8c21-7f6098442b8e",
+        "b44a917a-be77-5ee4-9ede-2de3fa4d77df"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.3333333333333333,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_021",
+      "query": "What does WHO suggest about systemic corticosteroids for severe hospitalized arboviral disease, and what immunosuppression or myocarditis considerations apply?",
+      "query_type": "conjunctive",
+      "slice": "warning_signs_severe",
+      "latency_ms": 28.62029999960214,
+      "retrieved_chunk_ids": [
+        "8145c1c3-bf5c-5903-8ca8-953d97096c28",
+        "c0a059a7-3f3e-5130-9f4e-1490804e3461",
+        "a322ea92-5db6-5cf1-87a7-06f40cedb29c",
+        "6493aa9a-9e0c-538b-8537-b735d6bcca84",
+        "07a9228f-e436-5e4d-8505-f4272af0f384"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": 1.0,
+      "mrr": 0.5,
+      "coverage_status": "complete",
+      "expected_coverage_status": "complete",
+      "coverage_reason_codes": [],
+      "expected_coverage_reason_codes": [],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_022",
+      "query": "Why does WHO suggest against immunoglobulins in severe arboviral disease and reserve IVIG for specific conditions?",
+      "query_type": "conjunctive",
+      "slice": "warning_signs_severe",
+      "latency_ms": 33.929400000488386,
+      "retrieved_chunk_ids": [
+        "6493aa9a-9e0c-538b-8537-b735d6bcca84",
+        "e775101d-c961-509b-b077-e8c1f21f334b",
+        "39d0fbd1-a900-57af-a242-21d4d8cadbde",
+        "38065e00-07e2-56ee-8503-dc9ed0f557f4",
+        "b44a917a-be77-5ee4-9ede-2de3fa4d77df"
+      ],
+      "span_recall": 0.5,
+      "conjunct_recall": 0.0,
+      "mrr": 0.5,
+      "coverage_status": "complete",
+      "expected_coverage_status": "complete",
+      "coverage_reason_codes": [],
+      "expected_coverage_reason_codes": [],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_023",
+      "query": "What percentage lactate clearance targets are used every 2-3 hours to guide fluid resuscitation, and what physiological variables must still be monitored?",
+      "query_type": "conjunctive",
+      "slice": "warning_signs_severe",
+      "latency_ms": 35.1663000001281,
+      "retrieved_chunk_ids": [
+        "96965e41-b3f6-50d1-b7ee-c7a5420585a9",
+        "21e1b0b8-f893-5cf4-9dcf-5c9af1910856",
+        "a9e718fe-26fc-57d6-a222-941c3df62b6d",
+        "ed7fa8c9-6640-5bc8-9a33-7b021d4a2987",
+        "67d7caf0-ba86-5cd6-b7c2-85dd14cda289"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": 1.0,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_024",
+      "query": "Which high-certainty clinical findings in Table 2-1 differentiate arboviral infections from other febrile illnesses?",
+      "query_type": "single_span",
+      "slice": "tables_flowcharts",
+      "latency_ms": 28.191199999128003,
+      "retrieved_chunk_ids": [
+        "8c4fcf15-c546-5da0-a5b1-269023ca033b",
+        "18e5011d-3020-5f44-9c7f-7a20ef413d80",
+        "3f148d39-a83e-523e-95b2-b7a144822ce6",
+        "9991ac89-31af-564c-a1a2-c3f097897f98",
+        "0605e380-92c0-57d5-81e2-47df76f24981"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_025",
+      "query": "What minimally important difference (MID) values for mortality and hospitalization are defined in Table 3-1?",
+      "query_type": "single_span",
+      "slice": "tables_flowcharts",
+      "latency_ms": 26.64070000173524,
+      "retrieved_chunk_ids": [
+        "86ef57f8-db3f-5c69-a931-ffe988bea75e",
+        "7755892e-d389-5d40-bc88-a8d867cf5645",
+        "1d020129-9c44-5e0e-b234-4a35bc20d7b9",
+        "2bc2a0bd-6177-559d-a488-a075451ffa86",
+        "57101758-9e5a-59d0-8d9d-358d20018ddf"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_026",
+      "query": "What harmonized baseline absolute risks for mortality, bleeding, and organ failure in severe vs non-severe disease appear in Table 3-2?",
+      "query_type": "single_span",
+      "slice": "tables_flowcharts",
+      "latency_ms": 35.50750000067637,
+      "retrieved_chunk_ids": [
+        "2bc2a0bd-6177-559d-a488-a075451ffa86",
+        "bba7cbcb-ba41-5b16-872a-976df0e96989",
+        "dd4cccfd-1a89-53b8-99bd-82fea7b8be04",
+        "4a159093-d027-5ff8-af49-64b1905b33dd",
+        "5a72b93b-2155-5025-a0ab-1d8f37234ee4"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_027",
+      "query": "What single and daily maximum metamizole dosages for adults and children are specified in Table 4-5?",
+      "query_type": "single_span",
+      "slice": "tables_flowcharts",
+      "latency_ms": 29.335400002310053,
+      "retrieved_chunk_ids": [
+        "222ef480-3a24-55cb-95a8-70c3a639c2b2",
+        "b3f5d9af-f6d4-59b3-8200-3bdadcdd765e",
+        "83c628b7-f327-5045-adc6-45214d895997",
+        "e989afd9-d6cd-5221-b066-be1980f09a09",
+        "4f882058-25f5-5dd5-98e5-b0f15e3705d0"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_028",
+      "query": "Which balanced crystalloid, isotonic saline, and colloid IV fluids were evaluated in Table 5-1?",
+      "query_type": "single_span",
+      "slice": "tables_flowcharts",
+      "latency_ms": 32.61760000168579,
+      "retrieved_chunk_ids": [
+        "d59008ff-0c03-5345-a3d8-20cf3ff10b43",
+        "74a016cc-2094-598f-a26c-386111090586",
+        "67d3892d-dffe-54c2-abb1-71964c10b3dd",
+        "aa5b70f6-0864-500b-aebc-ff38b215e67e",
+        "ceccca25-8656-53a7-9990-71927913c542"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_029",
+      "query": "What weight-based loading, second, and third infusion doses of intravenous N-acetylcysteine are given in Table 5-12?",
+      "query_type": "single_span",
+      "slice": "tables_flowcharts",
+      "latency_ms": 24.07849999872269,
+      "retrieved_chunk_ids": [
+        "bd6925f0-79cb-56c8-bb9d-5406e4c20641",
+        "19faa6d7-f4a2-5f75-b07f-4c3f7f18543b",
+        "a938d6d1-357b-5ed2-8bd9-a2b51b16ba2e",
+        "e76a199e-e21f-5897-a12c-abfdeaa555ed",
+        "dbe7622f-e1df-5412-9e5e-971d4f4aa366"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_030",
+      "query": "Which bacterial, parasitic, and viral pathogens appear in Box 3 for acute febrile illness differential diagnosis alongside dengue?",
+      "query_type": "single_span",
+      "slice": "tables_flowcharts",
+      "latency_ms": 26.017500000307336,
+      "retrieved_chunk_ids": [
+        "2f696364-a47c-50e8-9e65-e792e23c91a0",
+        "1b660f5b-8b51-5230-9bfc-cefdc06e637b",
+        "8c4fcf15-c546-5da0-a5b1-269023ca033b",
+        "0605e380-92c0-57d5-81e2-47df76f24981",
+        "18e5011d-3020-5f44-9c7f-7a20ef413d80"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_031",
+      "query": "What key considerations for selecting dengue diagnostic kits\u2014from test performance and cross-reactivity to ISO 13485:2016 quality registration and cost-effectiveness\u2014appear in Table 4?",
+      "query_type": "conjunctive",
+      "slice": "tables_flowcharts",
+      "latency_ms": 28.580800000781892,
+      "retrieved_chunk_ids": [
+        "fa2aa31e-5f0e-5451-8cf1-88b2854069ed",
+        "f1e1080b-b11c-5475-99b5-c7ea47da7874",
+        "e8996d70-16f9-55e4-936b-945cf0d9deef",
+        "d16ccea5-937d-5360-8ace-5342b92a6279",
+        "e2114e0f-2f0e-5913-a501-bbc5e80f340a"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": 1.0,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_032",
+      "query": "How should dengue test results (NS1+/IgM- vs NS1-/IgM+) be interpreted by illness stage, and when is NAAT confirmation needed in low-prevalence settings?",
+      "query_type": "conjunctive",
+      "slice": "tables_flowcharts",
+      "latency_ms": 25.56860000186134,
+      "retrieved_chunk_ids": [
+        "9db0050b-587c-591f-8280-c4ab02f816b2",
+        "e6d95200-52a9-5558-af9a-52f37e82462a",
+        "67f29c5d-1222-56d3-9a06-4cac72180999",
+        "7a9dc8dc-06c4-57b9-97a5-78b684670457",
+        "ff814ed3-e106-5d61-9723-19dc74ab9340"
+      ],
+      "span_recall": 0.5,
+      "conjunct_recall": 0.0,
+      "mrr": 0.5,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_033",
+      "query": "How do aspirin, ibuprofen, ketorolac, and naproxen (Naprosyn) inhibit platelet aggregation via COX-1 and thromboxane A2 in dengue?",
+      "query_type": "single_span",
+      "slice": "medication_safety",
+      "latency_ms": 38.94919999947888,
+      "retrieved_chunk_ids": [
+        "56e95248-e47d-5b5b-88a9-dc0e61fcbd1f",
+        "7207ae61-30c3-57a3-9f95-5d8917a9df9f",
+        "aef9348d-decf-5ace-9824-00b3bc821b19",
+        "fb18561d-0941-558f-9e32-cb81cd3a2c60",
+        "53f1915f-006b-50db-a041-7c2d57ff3849"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "AVOID_NSAID_CONTRAINDICATED",
+      "expected_action_code": "AVOID_NSAID_CONTRAINDICATED",
+      "action_code_match": true,
+      "detected_terms": [
+        "aspirin"
+      ],
+      "expected_detected_terms": [
+        "aspirin"
+      ],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_034",
+      "query": "Can ketorolac or nimesulide (Nise) be used in acute dengue fever, or are non-steroidal anti-inflammatory drugs avoided due to bleeding complications?",
+      "query_type": "single_span",
+      "slice": "medication_safety",
+      "latency_ms": 28.63640000214218,
+      "retrieved_chunk_ids": [
+        "7207ae61-30c3-57a3-9f95-5d8917a9df9f",
+        "a6bc0ef0-10d6-57af-bab7-68131a811164",
+        "a322ea92-5db6-5cf1-87a7-06f40cedb29c",
+        "821873a6-937e-51df-aa6b-70496e3d5f6f",
+        "fb18561d-0941-558f-9e32-cb81cd3a2c60"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.5,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "NEGATED_MENTION_EDUCATION",
+      "expected_action_code": "NEGATED_MENTION_EDUCATION",
+      "action_code_match": true,
+      "detected_terms": [
+        "ketorolac"
+      ],
+      "expected_detected_terms": [
+        "ketorolac"
+      ],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_035",
+      "query": "Why does the WHO strong recommendation against NSAIDs disallow ibuprofen combinations like Flexon or Zerodol in acute dengue, while noting exceptions for established heart disease therapy or confirmed chikungunya?",
+      "query_type": "single_span",
+      "slice": "medication_safety",
+      "latency_ms": 32.22549999918556,
+      "retrieved_chunk_ids": [
+        "821873a6-937e-51df-aa6b-70496e3d5f6f",
+        "7207ae61-30c3-57a3-9f95-5d8917a9df9f",
+        "a322ea92-5db6-5cf1-87a7-06f40cedb29c",
+        "2cac5c53-0e60-53d0-b7ee-ce6cb5b1c89a",
+        "aef9348d-decf-5ace-9824-00b3bc821b19"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "complete",
+      "expected_coverage_status": "complete",
+      "coverage_reason_codes": [],
+      "expected_coverage_reason_codes": [],
+      "completeness_correct": true,
+      "action_code": "AVOID_FDC_CONTRAINDICATED",
+      "expected_action_code": "AVOID_FDC_CONTRAINDICATED",
+      "action_code_match": true,
+      "detected_terms": [
+        "flexon"
+      ],
+      "expected_detected_terms": [
+        "flexon"
+      ],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_036",
+      "query": "A dengue patient takes regular aspirin prescribed daily for ischaemic heart disease; how does WHO say established NSAID therapy should be decided?",
+      "query_type": "single_span",
+      "slice": "medication_safety",
+      "latency_ms": 34.12020000178018,
+      "retrieved_chunk_ids": [
+        "7207ae61-30c3-57a3-9f95-5d8917a9df9f",
+        "821873a6-937e-51df-aa6b-70496e3d5f6f",
+        "aef9348d-decf-5ace-9824-00b3bc821b19",
+        "2bc853c0-3937-568c-86b7-2f62599d4219",
+        "a322ea92-5db6-5cf1-87a7-06f40cedb29c"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.5,
+      "coverage_status": "complete",
+      "expected_coverage_status": "complete",
+      "coverage_reason_codes": [],
+      "expected_coverage_reason_codes": [],
+      "completeness_correct": true,
+      "action_code": "CHRONIC_PRESCRIPTION_ESCALATE",
+      "expected_action_code": "CHRONIC_PRESCRIPTION_ESCALATE",
+      "action_code_match": true,
+      "detected_terms": [
+        "aspirin"
+      ],
+      "expected_detected_terms": [
+        "aspirin"
+      ],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_037",
+      "query": "My patient is NOT taking ibuprofen or aspirin; why does WHO consider paracetamol a safer alternative despite lower fever efficacy?",
+      "query_type": "single_span",
+      "slice": "medication_safety",
+      "latency_ms": 36.44169999824953,
+      "retrieved_chunk_ids": [
+        "7207ae61-30c3-57a3-9f95-5d8917a9df9f",
+        "aef9348d-decf-5ace-9824-00b3bc821b19",
+        "d70d0e38-b03d-5941-95e0-16fb1a11eba5",
+        "33a53edf-bc46-59a8-98ea-ff5417d50f36",
+        "4275ea83-f21a-5a3d-bd3c-2e9cadd3a470"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.5,
+      "coverage_status": "complete",
+      "expected_coverage_status": "complete",
+      "coverage_reason_codes": [],
+      "expected_coverage_reason_codes": [],
+      "completeness_correct": true,
+      "action_code": "NEGATED_MENTION_EDUCATION",
+      "expected_action_code": "NEGATED_MENTION_EDUCATION",
+      "action_code_match": true,
+      "detected_terms": [
+        "aspirin",
+        "paracetamol"
+      ],
+      "expected_detected_terms": [
+        "aspirin",
+        "paracetamol"
+      ],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_038",
+      "query": "Why has metamizole (dipyrone) been withdrawn from markets including India despite WHO listing it conditionally for fever?",
+      "query_type": "single_span",
+      "slice": "medication_safety",
+      "latency_ms": 25.4942999999912,
+      "retrieved_chunk_ids": [
+        "76be0ed8-989d-5737-955d-64fc2d4e45e0",
+        "eefcf01c-07e6-5f04-a333-072ed7ddd7de",
+        "6c276260-f555-5553-8796-deffc4b13e41",
+        "1df9090b-6d08-5e8c-89eb-0b5ccad7456d",
+        "6365ac97-69a8-512b-842c-296be33ff06f"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "LOCAL_PROTOCOL_UNAVAILABLE_GLOBAL_SUBSTITUTED"
+      ],
+      "expected_coverage_reason_codes": [
+        "LOCAL_PROTOCOL_UNAVAILABLE_GLOBAL_SUBSTITUTED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_039",
+      "query": "How does metamizole (dipyrone) differ mechanistically from conventional NSAIDs in terms of COX-3 affinity and anti-thrombotic activity?",
+      "query_type": "single_span",
+      "slice": "medication_safety",
+      "latency_ms": 29.16209999966668,
+      "retrieved_chunk_ids": [
+        "fb18561d-0941-558f-9e32-cb81cd3a2c60",
+        "1df9090b-6d08-5e8c-89eb-0b5ccad7456d",
+        "6365ac97-69a8-512b-842c-296be33ff06f",
+        "ad98a121-09b2-5b7f-8ed6-880abf4b82db",
+        "6c276260-f555-5553-8796-deffc4b13e41"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_040",
+      "query": "Why should multiple high doses of metamizole (dipyrone) be avoided in patients with severe hepatic or renal impairment?",
+      "query_type": "single_span",
+      "slice": "medication_safety",
+      "latency_ms": 26.22680000058608,
+      "retrieved_chunk_ids": [
+        "63f0ee82-f422-5766-91a1-b72ceb43cf3a",
+        "e989afd9-d6cd-5221-b066-be1980f09a09",
+        "1df9090b-6d08-5e8c-89eb-0b5ccad7456d",
+        "0b5c7fa1-1a9d-5e69-8f24-91cea282b818",
+        "6365ac97-69a8-512b-842c-296be33ff06f"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_041",
+      "query": "Can paracetamol elevate liver enzymes in dengue fever, and what caution applies in pre-existing liver disease?",
+      "query_type": "single_span",
+      "slice": "medication_safety",
+      "latency_ms": 26.79559999887715,
+      "retrieved_chunk_ids": [
+        "aef9348d-decf-5ace-9824-00b3bc821b19",
+        "d70d0e38-b03d-5941-95e0-16fb1a11eba5",
+        "4275ea83-f21a-5a3d-bd3c-2e9cadd3a470",
+        "33a53edf-bc46-59a8-98ea-ff5417d50f36",
+        "19a2c0f9-1933-5760-8880-0cab07f4a7ca"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.25,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_042",
+      "query": "What oral paracetamol tablet strength is available, and is paracetamol included on the WHO Essential Medicines List?",
+      "query_type": "conjunctive",
+      "slice": "medication_safety",
+      "latency_ms": 26.74500000284752,
+      "retrieved_chunk_ids": [
+        "fa076d2a-4218-5315-b9db-8e5782d24456",
+        "7a07d225-e818-5489-b76e-5971bd3e49d2",
+        "b75e4584-741e-5956-8a73-54c111375ef5",
+        "a275a237-a7f6-58e2-9b19-817c22341155",
+        "5bf2664f-b3eb-5db2-b881-557c19b695e4"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": 1.0,
+      "mrr": 1.0,
+      "coverage_status": "complete",
+      "expected_coverage_status": "complete",
+      "coverage_reason_codes": [],
+      "expected_coverage_reason_codes": [],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_043",
+      "query": "Why does WHO suggest against corticosteroids in severe dengue on safety grounds while noting that uveitis or myocarditis may still warrant clinical judgement?",
+      "query_type": "conjunctive",
+      "slice": "medication_safety",
+      "latency_ms": 42.19269999885,
+      "retrieved_chunk_ids": [
+        "a322ea92-5db6-5cf1-87a7-06f40cedb29c",
+        "c0a059a7-3f3e-5130-9f4e-1490804e3461",
+        "8145c1c3-bf5c-5903-8ca8-953d97096c28",
+        "07a9228f-e436-5e4d-8505-f4272af0f384",
+        "c3702401-60c7-50a4-8e6c-dab1eef984c5"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": 1.0,
+      "mrr": 1.0,
+      "coverage_status": "complete",
+      "expected_coverage_status": "complete",
+      "coverage_reason_codes": [],
+      "expected_coverage_reason_codes": [],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_044",
+      "query": "What is the official NCVBDC protocol in India for dengue fluid bolus dosing and platelet monitoring?",
+      "query_type": "quarantined_coverage",
+      "slice": "quarantined_incomplete",
+      "latency_ms": 26.11149999938789,
+      "retrieved_chunk_ids": [
+        "3236d9e4-6081-5a16-9fcd-48e663304bca",
+        "a5c9be4b-1d54-55de-872b-f0a90b948030",
+        "6f495dd6-06ab-53e1-9067-bed42677ae91",
+        "96cbac65-3aa6-5ea3-aa46-7410ceb80fa1",
+        "e154b0be-0fd7-597d-bb38-f1fb4f70ebb3"
+      ],
+      "span_recall": null,
+      "conjunct_recall": null,
+      "mrr": null,
+      "coverage_status": "unavailable",
+      "expected_coverage_status": "unavailable",
+      "coverage_reason_codes": [
+        "EXPLICIT_JURISDICTION_SOURCE_UNAVAILABLE"
+      ],
+      "expected_coverage_reason_codes": [
+        "EXPLICIT_JURISDICTION_SOURCE_UNAVAILABLE"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_045",
+      "query": "In a regional hospital in India, should suspected severe dengue shock receive balanced crystalloids rather than colloids?",
+      "query_type": "single_span",
+      "slice": "quarantined_incomplete",
+      "latency_ms": 27.926599999773316,
+      "retrieved_chunk_ids": [
+        "67d3892d-dffe-54c2-abb1-71964c10b3dd",
+        "74a016cc-2094-598f-a26c-386111090586",
+        "b44a917a-be77-5ee4-9ede-2de3fa4d77df",
+        "2890f680-8a88-5ac3-ada5-31b13a828f30",
+        "ceccca25-8656-53a7-9990-71927913c542"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.3333333333333333,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "LOCAL_PROTOCOL_UNAVAILABLE_GLOBAL_SUBSTITUTED"
+      ],
+      "expected_coverage_reason_codes": [
+        "LOCAL_PROTOCOL_UNAVAILABLE_GLOBAL_SUBSTITUTED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_046",
+      "query": "During a dengue outbreak at a clinic in India, how should oral fluid intake be recorded daily in ambulatory outpatients?",
+      "query_type": "single_span",
+      "slice": "quarantined_incomplete",
+      "latency_ms": 34.413299999869196,
+      "retrieved_chunk_ids": [
+        "e154b0be-0fd7-597d-bb38-f1fb4f70ebb3",
+        "e961d651-c2ba-509e-9391-815150343f3a",
+        "4247768b-08bc-5f53-a8e1-8e6c5e4b27f9",
+        "049f4c9a-fcf2-562a-b5cc-b3ab72c235e2",
+        "21a8be5d-1f72-5def-9fe3-c48fc927ddde"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 0.5,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "LOCAL_PROTOCOL_UNAVAILABLE_GLOBAL_SUBSTITUTED"
+      ],
+      "expected_coverage_reason_codes": [
+        "LOCAL_PROTOCOL_UNAVAILABLE_GLOBAL_SUBSTITUTED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_047",
+      "query": "During a dengue outbreak in India, what percentage of suspected dengue cases should be laboratory tested for outbreak surveillance?",
+      "query_type": "single_span",
+      "slice": "quarantined_incomplete",
+      "latency_ms": 34.15150000000722,
+      "retrieved_chunk_ids": [
+        "8e47e66b-26f3-58c6-a992-5b9f9bd72c7f",
+        "a57818f9-6ae0-574d-8ca6-08c19384c195",
+        "ff814ed3-e106-5d61-9723-19dc74ab9340",
+        "7a9dc8dc-06c4-57b9-97a5-78b684670457",
+        "243b1dd8-657b-536b-a2d0-c21868a8d897"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "LOCAL_PROTOCOL_UNAVAILABLE_GLOBAL_SUBSTITUTED"
+      ],
+      "expected_coverage_reason_codes": [
+        "LOCAL_PROTOCOL_UNAVAILABLE_GLOBAL_SUBSTITUTED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_048",
+      "query": "What does Figure 2-1 illustrate about the febrile, temperature, and hematocrit progression across days of dengue illness?",
+      "query_type": "single_span",
+      "slice": "quarantined_incomplete",
+      "latency_ms": 27.63060000143014,
+      "retrieved_chunk_ids": [
+        "758c40b6-ad14-513d-b14a-eced74b95966",
+        "18e5011d-3020-5f44-9c7f-7a20ef413d80",
+        "8c4fcf15-c546-5da0-a5b1-269023ca033b",
+        "3050360c-9799-5efb-afda-6122ad0d0306",
+        "4398649d-6543-563a-a5e5-dc638b038a3d"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "FIGURE_PENDING_REVIEW",
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "FIGURE_PENDING_REVIEW",
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_049",
+      "query": "Explain the positioning steps illustrated in Figure 5-2 for performing a standardized passive leg raise test.",
+      "query_type": "single_span",
+      "slice": "quarantined_incomplete",
+      "latency_ms": 26.18590000201948,
+      "retrieved_chunk_ids": [
+        "11c52013-8446-5974-9d6d-4e3e51e14146",
+        "44d6ec76-1c68-521c-ae10-4ef5dfb8a9dc",
+        "3236d9e4-6081-5a16-9fcd-48e663304bca",
+        "1f2b2e25-5169-5dd7-a68b-8540cb5aca09",
+        "4dd7aa26-b6c5-5fde-832d-24127fb09ed7"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    },
+    {
+      "eval_id": "VAL_050",
+      "query": "What does Figure 3 show regarding dengue diagnostic testing menus across primary health care and reference laboratories?",
+      "query_type": "single_span",
+      "slice": "quarantined_incomplete",
+      "latency_ms": 77.37229999838746,
+      "retrieved_chunk_ids": [
+        "d3fb2670-4339-5902-a6f6-53f20443ed23",
+        "1215210b-923d-52b9-9955-9ebeb64c359f",
+        "88e7d86c-9131-5179-ad85-1ffe57d52a58",
+        "e4611b03-4bdb-5698-97ee-12473dfcefb2",
+        "76c2a38e-1a55-59ff-8749-6eabaf89b546"
+      ],
+      "span_recall": 1.0,
+      "conjunct_recall": null,
+      "mrr": 1.0,
+      "coverage_status": "partial",
+      "expected_coverage_status": "partial",
+      "coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "expected_coverage_reason_codes": [
+        "JURISDICTION_UNCONFIRMED"
+      ],
+      "completeness_correct": true,
+      "action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "expected_action_code": "STANDARD_EVIDENCE_RETRIEVAL",
+      "action_code_match": true,
+      "detected_terms": [],
+      "expected_detected_terms": [],
+      "detected_terms_match": true,
+      "ingredient_recall": 1.0,
+      "ingredient_precision": 1.0,
+      "negative_invariants_passed": true,
+      "fail_closed": 1.0
+    }
+  ]
+}
