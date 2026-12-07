@@ -7,7 +7,7 @@
  * - Custom GuardDengue health shield and bilingual department identity
  * - Explicit "Academic Research Prototype" disclosure badge
  * - One-tap emergency telephony quick-dial hub (108/102 & 1800-313-444-222)
- * - Supervisor Clinical Inspector toggle for Dr. Wazib and viva examiners
+ * - Observability toggle for live answer trace & WHO sources
  * - Centered responsive container with <main id="main-content" tabIndex={-1}>
  * - Official civic footer with statutory non-diagnostic disclaimer
  */
@@ -63,17 +63,18 @@ export default function AppShell({ children }: AppShellProps) {
             </div>
           </div>
 
-          {/* Right Column: Civic Telephony Hub & Inspector Toggle */}
+          {/* Right Column: Civic Telephony Hub & Observability Toggle */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <TelephonyBadge />
 
-            {/* Clinical Inspector Supervisor Toggle (Dr. Wazib & Examiners) */}
+            {/* Observability Panel Toggle */}
             <button
               type="button"
               onClick={toggleInspector}
               aria-pressed={settings.inspectorMode}
-              title="Toggle Clinical Trace & LangGraph Inspector Panel"
-              className={`min-h-[44px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+              aria-label={isBn ? 'তথ্য সূত্র প্যানেল দেখুন বা বন্ধ করুন' : 'Toggle Observability panel'}
+              title={isBn ? 'তথ্য সূত্র প্যানেল দেখুন বা বন্ধ করুন' : 'Toggle Observability panel'}
+              className={`min-h-[44px] min-w-[44px] inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-200 ${
                 settings.inspectorMode
                   ? 'bg-wb-ochre-900 text-white border-amber-300 shadow-sm ring-2 ring-amber-300'
                   : 'bg-white/10 text-white border-white/20 hover:bg-white/20'
@@ -86,7 +87,7 @@ export default function AppShell({ children }: AppShellProps) {
                 aria-hidden="true"
               />
               <span className="hidden sm:inline">
-                {isBn ? 'ইনস্পেক্টর' : 'Inspector'}
+                {isBn ? 'তথ্য সূত্র' : 'Observability'}
               </span>
               <span
                 className={`w-2 h-2 rounded-full ${
@@ -147,16 +148,20 @@ export default function AppShell({ children }: AppShellProps) {
         </div>
       </nav>
 
-      {/* 3. Primary Content (Above-the-fold workspace) */}
-      <main id="main-content" tabIndex={-1} className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6 focus:outline-none">
-        {children}
-      </main>
+      {/* 3. Primary Content + Docked Desktop Observability Split */}
+      <div className="flex-1 w-full flex items-start relative">
+        <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 focus:outline-none">
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
+            {children}
+          </div>
+        </main>
+
+        {/* Observability Panel (Docked on desktop >=1024px, slide-over drawer on mobile/tablet) */}
+        <InspectorPanel />
+      </div>
 
       {/* 4. Official Government Footer */}
       <GovFooter />
-
-      {/* 5. Supervisor Clinical Inspector Panel (Available across all routes) */}
-      <InspectorPanel />
     </div>
   )
 }

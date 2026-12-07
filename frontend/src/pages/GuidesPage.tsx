@@ -30,25 +30,25 @@ export default function GuidesPage() {
           <div className="space-y-2">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 border border-teal-200">
               <BookOpen className="w-4 h-4 text-teal-700" aria-hidden="true" />
-              <span>{isBn ? 'ক্লিনিক্যাল নির্দেশিকা সংগ্রহ' : 'Clinical Protocol Repository'}</span>
+              <span>{isBn ? 'ডেঙ্গু যত্ন নির্দেশিকা' : 'Dengue care guides'}</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-              {isBn ? 'নাগরিক স্বাস্থ্য ও প্রতিরোধ নির্দেশিকা' : 'Citizen Health & Clinical Guides'}
+              {isBn ? 'সতর্কতা চিহ্ন ও প্রাথমিক যত্ন' : 'Warning signs and basic care'}
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
               {isBn
-                ? 'পশ্চিমবঙ্গ স্বাস্থ্য দপ্তর, বিশ্ব স্বাস্থ্য সংস্থা (WHO 2024) এবং আইসিএমআর (ICMR) নির্দেশিকা অনুযায়ী জরুরি বিপৎচিহ্ন, তরল গ্রহণ ও ওষুধ সুরক্ষার প্রামাণ্য তথ্য।'
-                : 'Evidence-grounded health protocols for warning sign identification, fluid intake, NSAID contraindication, and diagnostic timing aligned with WHO 2024 and ICMR.'}
+                ? 'বিশ্ব স্বাস্থ্য সংস্থা (WHO ২০২৫) নির্দেশিকা থেকে নেওয়া বিপৎচিহ্ন, তরল গ্রহণ, এড়িয়ে চলার ব্যথানাশক এবং কখন পরীক্ষা করাতে হবে সে সম্পর্কে সাধারণ পরামর্শ। এখনো কোনো চিকিৎসকের দ্বারা পর্যালোচিত নয়।'
+                : 'Basic advice on warning signs, fluids, painkillers to avoid, and when to get tested, taken from WHO 2025 guidelines. Not yet reviewed by a doctor.'}
             </p>
           </div>
 
           <div className="hidden sm:flex flex-col items-end shrink-0 text-right">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-teal-800 bg-teal-50/80 px-3 py-1.5 rounded-lg border border-teal-200/80">
               <ShieldCheck className="w-4 h-4 text-teal-600" aria-hidden="true" />
-              <span>GRADE Level 1 Evidence</span>
+              <span>Source: WHO 2025</span>
             </span>
             <span className="text-[10px] text-slate-400 font-mono mt-1">
-              Corpus: 2026.09-v2-approved
+              Student prototype • unreviewed
             </span>
           </div>
         </div>

@@ -1,8 +1,8 @@
 /**
- * Inspector Components — index
+ * Observability Components — index
  *
- * Dr. Wazib's Clinical Trace Panel (toggled by Inspector Mode):
- *   - InspectorPanel     → slide-in right panel containing the full trace
+ * Live Observability Panel ("Observability" / "তথ্য সূত্র"):
+ *   - InspectorPanel     → docked desktop / drawer mobile trace panel
  *   - LangGraphTrace     → animated node-by-node state machine visualization
  *   - ClaimList          → extracted NLI claims with pass/fail verdicts
  *   - KGTriplesView      → Neo4j knowledge graph triples that fired

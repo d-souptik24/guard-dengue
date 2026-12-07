@@ -13,6 +13,7 @@ import { Flame, ShieldAlert, Droplets, TestTube2, ArrowUpRight } from 'lucide-re
 export interface CitizenBentoGridProps {
   onSelectPrompt: (prompt: string) => void
   isSubmitting?: boolean
+  compactGrid?: boolean
   className?: string
 }
 
@@ -97,6 +98,7 @@ const CARDS: BentoCardConfig[] = [
 export default function CitizenBentoGrid({
   onSelectPrompt,
   isSubmitting = false,
+  compactGrid = false,
   className = '',
 }: CitizenBentoGridProps) {
   const { settings } = useSettings()
@@ -116,8 +118,12 @@ export default function CitizenBentoGrid({
         </span>
       </div>
 
-      {/* Responsive layout: Mobile horizontal swipe carousel, Desktop 2x2 grid */}
-      <div className="flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 touch-pan-x no-scrollbar lg:grid lg:grid-cols-2 lg:gap-3 lg:overflow-visible">
+      {/* Responsive layout: Mobile horizontal swipe carousel, Desktop grid */}
+      <div
+        className={`flex overflow-x-auto snap-x snap-mandatory gap-3 pb-2 touch-pan-x no-scrollbar lg:grid lg:gap-3 lg:overflow-visible ${
+          compactGrid ? 'lg:grid-cols-1 2xl:grid-cols-2' : 'lg:grid-cols-2'
+        }`}
+      >
         {CARDS.map((card) => {
           const Icon = card.icon
           const prompt = isBn ? BENTO_PROMPTS[card.id].bn : BENTO_PROMPTS[card.id].en

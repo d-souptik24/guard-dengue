@@ -12,6 +12,7 @@ import * as Accordion from '@radix-ui/react-accordion'
 import type { EvidenceChunk } from '@/types'
 import { ChevronDown, BookOpen, Calendar, Tag, FileText } from 'lucide-react'
 import EvidenceBadge from './EvidenceBadge'
+import { SOURCE_DISPLAY } from '@/constants'
 import { useSettings } from '@/store/settings'
 
 export interface CitationAccordionProps {
@@ -40,6 +41,13 @@ export default function CitationAccordion({ evidence, className = '' }: Citation
         {evidence.map((chunk, idx) => {
           const meta = chunk.metadata
           const itemKey = chunk.id || `cit-${idx}`
+          const displaySource =
+            (meta?.source && SOURCE_DISPLAY[meta.source]) || meta?.source || 'WHO 2025 Guideline'
+          const pageLabel = meta?.page_start
+            ? meta.page_end && meta.page_end !== meta.page_start
+              ? `p. ${meta.page_start}-${meta.page_end}`
+              : `p. ${meta.page_start}`
+            : null
 
           return (
             <Accordion.Item
@@ -54,7 +62,8 @@ export default function CitationAccordion({ evidence, className = '' }: Citation
                       {idx + 1}
                     </span>
                     <span className="truncate font-semibold text-slate-900">
-                      {meta?.source || 'Authorized Guideline'}
+                      {displaySource}
+                      {pageLabel ? ` • ${pageLabel}` : ''}
                     </span>
                     {meta?.evidence_level && (
                       <span className="hidden sm:inline">

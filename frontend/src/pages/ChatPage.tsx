@@ -6,12 +6,13 @@
  * - Left (5 cols): Citizen Action Bento Grid (sticky on desktop, snap-scroll on mobile)
  * - Right (7 cols): Swasthya Dengue Sahayata Desk (modular ChatWindow + QuickPrompts + ChatInput)
  * - Live POST /api/chat/stream integration with resilient local fallback for offline/demo evaluation
- * - Supervisor Clinical Inspector drawer for Dr. Wazib and viva examiners
+ * - Observability panel integration via TraceContext
  */
 import { useState, useEffect, useRef } from "react";
 import { useLocation } from "react-router-dom";
 import type { ChatMessage, GuardDengueResponse, StreamEvent } from "@/types";
 import { useSettings } from "@/store/settings";
+import { useTrace } from "@/store/trace";
 import EmergencyRibbon from "@/components/citizen/EmergencyRibbon";
 import CitizenBentoGrid from "@/components/citizen/CitizenBentoGrid";
 import { ChatWindow, ChatInput, QuickPrompts } from "@/components/chat";
@@ -19,6 +20,7 @@ import { streamMessage } from "@/api/client";
 
 export default function ChatPage() {
   const { settings } = useSettings();
+  const { startTrace, applyStreamEvent, markFallback } = useTrace();
   const isBn = settings.language === "bn";
   const location = useLocation();
   const initialPromptHandled = useRef(false);
@@ -46,6 +48,7 @@ export default function ChatPage() {
     };
 
     setMessages((prev) => [...prev, userTurn]);
+    startTrace(trimmed);
     setIsLoading(true);
     setLoadingStage("screening");
 
@@ -74,6 +77,7 @@ export default function ChatPage() {
         language: settings.language,
       },
       (evt: StreamEvent) => {
+        applyStreamEvent(evt);
         if (evt.event === "screener_triage") {
           setLoadingStage("verifying");
         }
@@ -192,10 +196,10 @@ export default function ChatPage() {
                 ? "Medication safety"
                 : "Dengue basics",
             content:
-              "Authoritative WHO & ICMR 2024 dengue clinical algorithms. Standard supportive hydration and antiplatelet drug avoidance protocols.",
+              "Could not reach the server, so this is a built-in safety reply based on WHO 2025 advice.",
             metadata: {
-              source: "WHO Clinical Case Management Protocols (2024)",
-              publication_date: "2024-08-10",
+              source: "WHO Dengue Guidelines (2025)",
+              publication_date: "2025-01-01",
               evidence_level: "Level 1 (Global Clinical Practice Guideline)",
               topic: [
                 isUrgent
@@ -204,8 +208,8 @@ export default function ChatPage() {
                     ? "Medication safety"
                     : "Hydration",
               ],
-              chunk_id: "KB-PROTO-001",
-              corpus_release: "2026.09-v2-approved",
+              chunk_id: "offline-fallback",
+              corpus_release: "v0.1-dev",
             },
           },
         ],
@@ -218,6 +222,7 @@ export default function ChatPage() {
     };
 
     setMessages((prev) => [...prev, fallbackTurn]);
+    markFallback(fallbackTurn.response!);
     setIsLoading(false);
   };
 
@@ -241,20 +246,23 @@ export default function ChatPage() {
 
       {/* ─── 2. Responsive Primary Workspace (Two Columns) ───────────── */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Column: Citizen Bento Grid (5 cols, sticky on desktop) */}
+        {/* Left Column: Citizen Bento Grid (adapts to 4 cols when Observability is docked on desktop) */}
         <aside
-          className="lg:col-span-5 space-y-4 lg:sticky lg:top-4"
+          className={`${settings.inspectorMode ? "lg:col-span-4" : "lg:col-span-5"} space-y-4 lg:sticky lg:top-4`}
           aria-label={
             isBn ? "নাগরিক স্বাস্থ্য নির্দেশনা" : "Citizen Health Action Guides"
           }
         >
-          <CitizenBentoGrid onSelectPrompt={(p) => handleSendMessage(p)} />
+          <CitizenBentoGrid
+            onSelectPrompt={(p) => handleSendMessage(p)}
+            compactGrid={settings.inspectorMode}
+          />
         </aside>
 
-        {/* Right Column: Swasthya Dengue Sahayata Desk (7 cols, bounded flex container) */}
+        {/* Right Column: Swasthya Dengue Sahayata Desk (adapts to 8 cols when Observability is docked) */}
         <section
           aria-label={isBn ? "স্বাস্থ্য সহায়তা ডেস্ক" : "Health Sahayata Desk"}
-          className="lg:col-span-7 bg-wb-surface rounded-2xl border border-wb-border shadow-xs p-4 sm:p-5 flex flex-col h-[660px] max-h-[calc(100vh-140px)]"
+          className={`${settings.inspectorMode ? "lg:col-span-8" : "lg:col-span-7"} bg-wb-surface rounded-2xl border border-wb-border shadow-xs p-4 sm:p-5 flex flex-col h-[660px] max-h-[calc(100vh-140px)]`}
         >
           {/* Header */}
           <div className="pb-3 mb-3 border-b border-wb-border flex items-center justify-between">
@@ -270,7 +278,7 @@ export default function ChatPage() {
               </h2>
             </div>
             <span className="text-[10px] font-mono text-slate-500 bg-slate-100 px-2 py-0.5 rounded-md">
-              WHO • ICMR 2024 Verified
+              WHO 2025 draft
             </span>
           </div>
 

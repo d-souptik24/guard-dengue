@@ -61,9 +61,23 @@ export default function MessageBubble({ message, className = '' }: MessageBubble
 
   // 1. Uncertain / Out-of-Scope Route
   if (route === 'uncertain') {
+    const rules = resp?.matched_rules || []
+    const codes = resp?.coverage_reason_codes || []
+    let abstainReason: string | undefined
+    if (rules.includes('OUT_OF_SCOPE_QUERY')) {
+      abstainReason = isBn ? 'এটি ডেঙ্গু সংক্রান্ত প্রশ্ন নয়।' : 'Not a dengue-related question.'
+    } else if (codes.includes('EXPLICIT_JURISDICTION_SOURCE_UNAVAILABLE')) {
+      abstainReason = isBn
+        ? 'এই খসড়ায় ভারতীয় NCVBDC নির্দেশিকা এখনও পর্যালোচিত হয়নি।'
+        : 'Indian NCVBDC guidelines are not yet reviewed in this draft.'
+    } else if (resp?.evidence_ok === false) {
+      abstainReason = isBn
+        ? 'WHO ২০২৫ নির্দেশিকায় মানানসই তথ্য পাওয়া যায়নি।'
+        : 'No matching WHO 2025 passage found.'
+    }
     return (
       <div className={`w-full ${className}`}>
-        <SafeAbstainCard reason={resp?.answer} />
+        <SafeAbstainCard reason={abstainReason} />
       </div>
     )
   }
@@ -167,7 +181,7 @@ export default function MessageBubble({ message, className = '' }: MessageBubble
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-wb-teal-evidence animate-pulse" aria-hidden="true" />
           <h3 className="font-bold text-slate-900 text-xs sm:text-sm">
-            {isBn ? 'যাচাইকৃত স্বাস্থ্য তথ্য' : 'Verified Clinical Evidence'}
+            {isBn ? 'WHO ২০২৫ নির্দেশিকা' : 'WHO 2025 guidance'}
           </h3>
         </div>
         <VerificationBadge verdict={verdict} score={resp?.verification_score} />
@@ -186,13 +200,13 @@ export default function MessageBubble({ message, className = '' }: MessageBubble
       <div className="pt-2 text-[10px] text-slate-400 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 font-mono">
         <span>
           {isBn
-            ? 'সরকারি স্বাস্থ্য নির্দেশিকা (WHO • ICMR 2024)'
-            : 'Clinical Guidelines (WHO 2024 • ICMR Protocol)'}
+            ? 'WHO ২০২৫ নির্দেশিকার অংশবিশেষ'
+            : 'WHO 2025 guideline excerpts'}
         </span>
         <span>
-          {resp?.attempts !== undefined && resp.attempts > 0
-            ? `Revised (${resp.attempts}x)`
-            : 'Directly Grounded'}
+          {resp?.attempts !== undefined && resp.attempts > 1
+            ? `Revised (${resp.attempts - 1}x)`
+            : 'Directly grounded'}
         </span>
       </div>
     </div>

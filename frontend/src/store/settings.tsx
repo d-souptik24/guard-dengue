@@ -1,7 +1,7 @@
 /**
  * GuardDengue — Global App Settings Store
  *
- * Manages language (en/bn), inspector mode, fontSize (sm/md/lg), and contrast (normal/high).
+ * Manages language (en/bn), observability panel toggle, fontSize (sm/md/lg), and contrast (normal/high).
  * Uses React Context + useReducer with synchronous localStorage initialization and DOM sync.
  *
  * Conforms to WCAG 2.1 AA and GIGW 3.0 accessibility standards.

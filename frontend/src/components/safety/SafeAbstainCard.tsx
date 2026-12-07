@@ -42,13 +42,13 @@ export default function SafeAbstainCard({ reason, className = '' }: SafeAbstainC
 
           <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
             {isBn
-              ? 'একটি দায়িত্বশীল স্বাস্থ্য সচেতনতা ব্যবস্থা হিসেবে, পর্যাপ্ত অনুমোদিত ক্লিনিক্যাল প্রমাণের অভাবে আমি এই প্রশ্নের নিশ্চিত উত্তর দিতে পারছি না। ডেঙ্গুর যে কোনো নির্দিষ্ট চিকিৎসা বা রোগ নির্ণয়ের জন্য সরাসরি চিকিৎসকের পরামর্শ নেওয়া বাধ্যতামূলক।'
-              : 'As an evidence-grounded health education tool, GuardDengue abstains from generating unverified answers without direct clinical guideline support. For personalized medical diagnosis or therapy, please consult a registered physician.'}
+              ? 'আমাদের WHO ২০২৫ ডেঙ্গু নির্দেশিকায় এই প্রশ্নের নিরাপদ উত্তর দেওয়ার মতো পর্যাপ্ত তথ্য পাওয়া যায়নি। ব্যক্তিগত চিকিৎসা, রোগ নির্ণয় বা ওষুধের পরামর্শের জন্য অনুগ্রহ করে একজন চিকিৎসকের সাথে কথা বলুন।'
+              : "I couldn't find enough matching information in our WHO 2025 dengue guide to answer this safely. For personal medical advice, diagnosis, or treatment, please speak with a doctor."}
           </p>
 
           {reason && (
             <div className="text-[11px] text-slate-600 bg-white/70 rounded p-2 border border-slate-200">
-              <strong>{isBn ? 'কারিগরি কারণ: ' : 'Auditor Note: '}</strong>
+              <strong>{isBn ? 'কারণ: ' : 'Why it stopped: '}</strong>
               {reason}
             </div>
           )}

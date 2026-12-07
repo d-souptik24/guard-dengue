@@ -115,7 +115,11 @@ body {
   --color-wb-border: #FFFF00 !important;
   --color-wb-text-main: #FFFFFF !important;
   --color-wb-text-muted: #FFFF00 !important;
+  --color-wb-amber-50: #121212 !important;
+  --color-wb-amber-100: #221100 !important;
+  --color-wb-amber-200: #FFFF00 !important;
   --color-wb-amber-700: #FFFF00 !important;
+  --color-wb-ochre-800: #FFFF00 !important;
   --color-zone-emergency: #FF5555 !important;
   --color-zone-emergency-bg: #220000 !important;
   --color-zone-emergency-border: #FFFF00 !important;
@@ -125,6 +129,9 @@ body {
   --color-zone-verified: #00FFCC !important;
   --color-zone-verified-bg: #002211 !important;
   --color-zone-verified-border: #FFFF00 !important;
+  --color-zone-uncertain: #FFFFFF !important;
+  --color-zone-uncertain-bg: #121212 !important;
+  --color-zone-uncertain-border: #FFFF00 !important;
 }
 
 [data-contrast="high"] :focus-visible {

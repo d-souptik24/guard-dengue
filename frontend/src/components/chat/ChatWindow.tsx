@@ -61,13 +61,13 @@ export default function ChatWindow({
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               {isBn
-                ? 'গার্ডডেঙ্গু একটি স্বাস্থ্য সচেতনতামূলক শিক্ষা নির্দেশিকা, যা বিশ্ব স্বাস্থ্য সংস্থা (WHO) ও আইসিএমআর (ICMR) নির্দেশিকার ওপর ভিত্তি করে তৈরি। এটি কোনো চিকিৎসকের বিকল্প বা প্রেসক্রিপশন নয়।'
-                : 'GuardDengue provides evidence-grounded health awareness aligned with WHO 2024 and ICMR protocols. It helps identify warning signs and safe care, but does not replace professional clinical diagnosis.'}
+                ? 'বিশ্ব স্বাস্থ্য সংস্থা (WHO ২০২৫) নির্দেশিকার ওপর ভিত্তি করে তৈরি। এটি একটি ছাত্র প্রোটোটাইপ, চিকিৎসকের বিকল্প নয়।'
+                : 'Based on WHO 2025 guidelines. Student prototype, not a replacement for a doctor.'}
             </p>
           </div>
           <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-teal-800 bg-teal-50 px-3 py-1 rounded-full border border-teal-200">
             <ShieldCheck className="w-3.5 h-3.5 text-teal-600" aria-hidden="true" />
-            <span>WHO 2024 • ICMR Guidelines Grounded</span>
+            <span>WHO 2025 draft</span>
           </div>
         </div>
       ) : (
