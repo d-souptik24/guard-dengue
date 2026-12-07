@@ -175,8 +175,8 @@ class RetrievalEngine:
                 primary_category = "Dengue basics"
 
             metadata = EvidenceMetadata(
-                source=payload.get("source", "WHO Clinical Management Guidelines 2024"),
-                publication_date=payload.get("publication_date", "2024-08-10"),
+                source=payload.get("source", "WHO Arboviral Diseases Guideline (2025)"),
+                publication_date=payload.get("publication_date", "2025-07-04"),
                 evidence_level=payload.get("evidence_level", "Level 1 (Global Clinical Practice Guideline)"),
                 topic=topics,
                 chunk_id=chunk_id,

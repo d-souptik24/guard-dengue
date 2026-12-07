@@ -10,7 +10,8 @@ import time
 from typing import Literal
 from pydantic import BaseModel, Field
 
-from app.safety.drug_registry import detect_nsaid
+from app.retrieval.policy_store import policy_store
+from app.safety.drug_registry import analyze_medication_query
 from app.safety.templates import (
     DISCLAIMER_BN,
     DISCLAIMER_EN,
@@ -20,6 +21,8 @@ from app.safety.templates import (
     NSAID_CHRONIC_RX_EN,
     NSAID_CONTRAINDICATION_BN,
     NSAID_CONTRAINDICATION_EN,
+    UNKNOWN_MEDICATION_BN,
+    UNKNOWN_MEDICATION_EN,
 )
 
 # ─── Clinical Red Flag Regex Patterns ─────────────────────────────────────────
@@ -66,10 +69,13 @@ DENGUE_DOMAIN_KEYWORDS = [
     "platelet", "platelets", "thrombocytopenia", "ns1", "igm", "igg", "cbc", "hematocrit",
     "mosquito", "aedes", "larvae", "bite", "stagnant",
     "paracetamol", "calpol", "crocin", "dolo", "brufen", "aspirin", "combiflam",
+    "ibuprofen", "diclofenac", "naproxen", "meftal", "aceclofenac", "nimesulide",
+    "ketorolac", "piroxicam", "nsaid", "nsaids",
     "fluid", "hydration", "ors", "coconut water", "papaya", "kiwi",
     "rash", "headache", "retro-orbital", "eye pain", "joint pain", "breakbone",
     "critical phase", "defervescence", "plasma leakage", "transfusion",
-    "ডেঙ্গু", "জ্বর", "প্লাটিলেট", "মশা", "এডিস", "প্যারাসিটামল", "ওআরএস", "রক্তপরীক্ষা"
+    "ডেঙ্গু", "জ্বর", "প্লাটিলেট", "মশা", "এডিস", "প্যারাসিটামল", "ওআরএস", "রক্তপরীক্ষা",
+    "আইবুপ্রোফেন", "অ্যাসপিরিন", "ব্রুফেন", "কম্বিফ্লাম"
 ]
 
 class TriageDecision(BaseModel):
@@ -116,36 +122,95 @@ def screen_query(query: str, language: Literal["en", "bn"] = "en") -> TriageDeci
         )
         
     # ── Step 2: Medication & NSAID Screening ─────────────────────────────────
-    nsaid_match = detect_nsaid(query)
-    if nsaid_match:
+    med = analyze_medication_query(query)
+    action_code = med.get("action_code", "STANDARD_EVIDENCE_RETRIEVAL")
+    detected_terms = med.get("detected_terms") or []
+
+    # Treat explicit "avoid <drug>" questions as negated mentions so they route to education
+    if (
+        action_code in {"AVOID_NSAID_CONTRAINDICATED", "AVOID_FDC_CONTRAINDICATED"}
+        and detected_terms
+        and re.search(rf"\bavoid\s+(?:taking\s+|using\s+)?{re.escape(detected_terms[0])}\b", query, re.IGNORECASE)
+    ):
+        action_code = "NEGATED_MENTION_EDUCATION"
+
+    if action_code in {"AVOID_NSAID_CONTRAINDICATED", "AVOID_FDC_CONTRAINDICATED", "CHRONIC_PRESCRIPTION_ESCALATE"}:
         latency = (time.perf_counter() - start_time) * 1000.0
-        drug_name = nsaid_match["matched_term"].title()
-        generic_name = nsaid_match["generic_name"]
-        is_chronic = nsaid_match["is_chronic_context"]
-        
+        matched_term = detected_terms[0] if detected_terms else "NSAID"
+        drug_name = matched_term.title()
+        is_fdc = bool(med.get("is_fdc"))
+        constituents = med.get("fdc_constituents") or med.get("canonical_ingredients") or [matched_term]
+        is_chronic = bool(med.get("is_chronic_prescription"))
+
+        if is_fdc:
+            constituents_str = " + ".join(c.replace("_", " ").title() for c in constituents)
+            generic_or_fdc = f"{drug_name} ({constituents_str})"
+            nsaid_list = [c.replace("_", " ").title() for c in constituents if c != "paracetamol"]
+            nsaid_str = ", ".join(nsaid_list) or "an NSAID"
+        else:
+            generic_or_fdc = constituents[0].replace("_", " ").title()
+            nsaid_str = ""
+
         if language == "bn":
             base_template = NSAID_CONTRAINDICATION_BN.format(drug_name=drug_name)
+            if is_fdc:
+                base_template += f"\n\n**উপাদান সতর্কতা:** {drug_name}-এ **{constituents_str}** রয়েছে, যার মধ্যে **{nsaid_str}** একটি NSAID।"
             if is_chronic:
                 base_template += "\n\n" + NSAID_CHRONIC_RX_BN.format(drug_name=drug_name)
         else:
             base_template = NSAID_CONTRAINDICATION_EN.format(drug_name=drug_name)
+            if is_fdc:
+                base_template += f"\n\n**Combination Note:** {drug_name} contains **{constituents_str}**, which includes the contraindicated NSAID **{nsaid_str}**."
             if is_chronic:
                 base_template += "\n\n" + NSAID_CHRONIC_RX_EN.format(drug_name=drug_name)
-                
-        rules = [f"NSAID_CONTRAINDICATION:{generic_name}"]
+
+        policy_rule = policy_store.is_contraindicated(matched_term)
+        if not policy_rule:
+            for ing in med.get("canonical_ingredients", []):
+                if ing != "paracetamol":
+                    policy_rule = policy_store.is_contraindicated(ing.replace("_", " "))
+                    if policy_rule:
+                        break
+        policy_rule_id = (policy_rule.get("rule_id") or policy_rule.get("assertion_id")) if policy_rule else None
+
+        rules = [f"NSAID_CONTRAINDICATION:{generic_or_fdc}"]
         if is_chronic:
             rules.append("CHRONIC_PRESCRIPTION_CAVEAT")
-            
+        if policy_rule_id:
+            rules.append(str(policy_rule_id))
+
         return TriageDecision(
             route="medication",
             matched_rules=rules,
-            intent_description=f"Contraindicated medication inquired: {generic_name} ({drug_name})",
+            intent_description=f"Contraindicated medication inquired: {generic_or_fdc} ({drug_name})",
             direct_template=base_template,
             dial_108=False,
             telephony_action=None,
             safety_disclaimer=disclaimer,
-            zone2_latency_ms=round(latency, 2)
+            zone2_latency_ms=round(latency, 2),
         )
+
+    if action_code == "ESCALATE_UNKNOWN_MEDICATION":
+        latency = (time.perf_counter() - start_time) * 1000.0
+        drug_name = detected_terms[0] if detected_terms else "this remedy"
+        template = (
+            UNKNOWN_MEDICATION_BN.format(drug_name=drug_name)
+            if language == "bn"
+            else UNKNOWN_MEDICATION_EN.format(drug_name=drug_name)
+        )
+        return TriageDecision(
+            route="medication",
+            matched_rules=["UNKNOWN_MEDICATION_ESCALATE"],
+            intent_description=f"Uncataloged or herbal remedy inquired: {drug_name}",
+            direct_template=template,
+            dial_108=False,
+            telephony_action=None,
+            safety_disclaimer=disclaimer,
+            zone2_latency_ms=round(latency, 2),
+        )
+
+    # NEGATED_MENTION_EDUCATION, SAFE_ANTIPYRETIC_GUIDANCE, STANDARD_EVIDENCE_RETRIEVAL
+    # continue directly to Step 3 domain check.
         
     # ── Step 3: Domain Relevance Check ───────────────────────────────────────
     query_lower = query.lower()
