@@ -6,7 +6,7 @@
 
 [![Status: Academic Prototype](https://img.shields.io/badge/Status-Academic_Prototype-2563EB?style=flat-square)](https://github.com/d-souptik24/guard-dengue)
 [![Stack](https://img.shields.io/badge/Stack-React_19_•_FastAPI_•_LangGraph-059669?style=flat-square)](https://github.com/d-souptik24/guard-dengue)
-[![Retrieval](https://img.shields.io/badge/Retrieval-Qdrant_Hybrid-DC2626?style=flat-square)](https://qdrant.tech/)
+[![Retrieval](https://img.shields.io/badge/Retrieval-Qdrant_(Dense_%2B_Hybrid_Eval)-DC2626?style=flat-square)](https://qdrant.tech/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
 
 <br />
@@ -27,7 +27,7 @@ Standard language models are trained to produce fluent, reassuring answers. In a
 | Scenario | Standard LLM Failure | Clinical Reality |
 | :--- | :--- | :--- |
 | **Fever drops on Day 4** | Tells the patient they are recovering. | Fever drop marks **defervescence** (Days 3–7), the critical window when capillary leak syndrome, hemorrhage, and shock occur. |
-| **Headache & joint aches** | Suggests ibuprofen, aspirin, or combiflam. | NSAIDs impair platelet aggregation and cause gastrointestinal mucosal bleeding in thrombocytopenic patients. |
+| **Headache & joint aches** | Suggests ibuprofen, aspirin, or Combiflam. | NSAIDs impair platelet aggregation and cause gastrointestinal mucosal bleeding in thrombocytopenic patients. |
 | **Child with high fever** | Tries to calculate weight-based paracetamol milligrams. | Dosage calculations for pediatric febrile illness require clinical oversight to prevent hepatic toxicity. |
 
 GuardDengue maintains a strict separation: **it provides general health awareness, never personal medical diagnosis, treatment, or dose titration.** Emergency warning signs trigger immediate hospital escalation cards without touching a language model, while educational questions require guideline verification before publication.
@@ -43,16 +43,17 @@ Inquiries pass through deterministic checks before any generative engine is quer
                                            │
                                            ▼
                            Deterministic Clinical Screener
-                         (Zero-latency red-flag pattern rules)
+                         (Sub-20ms red-flag & drug screening)
                                            │
          ┌─────────────────┬───────────────┴───────────────┬─────────────────┐
          ▼                 ▼                               ▼                 ▼
     [ urgent ]       [ medication ]                  [ uncertain ]     [ education ]
          │                 │                               │                 │
-   Emergency Card    Policy Intercept                Safe Refusal      Dual Qdrant
-   Direct hospital   Explains bleeding risk;         Directs to        Retrieval
-   call to 108/102   Paracetamol guidance only;      helpline and      (WHO/ICMR/NCVBDC)
-   Zero LLM lag      Warns not to stop daily Rx      official portals        │
+   Emergency Card    Rule-Based Reply              Safe Refusal      Qdrant + SQLite
+   Direct hospital   NSAID / Indian FDC risk;      Directs to        WHO 2025 Search
+   call to 108/102   Unknown remedy referral;      helpline and      (Local NCVBDC
+   Bypasses LLM      Keep chronic daily Rx         doctor review     quarantined)
+                                                                             │
                                                                              ▼
                                                                        Bilingual SLM
                                                                        Draft Generation
@@ -65,15 +66,15 @@ Inquiries pass through deterministic checks before any generative engine is quer
                                                                              ├──► Safe Refusal
                                                                              ▼
                                                                      Verified Response
-                                                                     with Source Accordion
+                                                                     with Source Citations
 ```
 
 ### Key Engineering Decisions
 
-- **Zero-Latency Escalation:** Warning signs like persistent vomiting, severe abdominal pain, bleeding gums, or extreme lethargy bypass inference completely. The interface immediately renders hospital routing with one-tap dialing to **108 / 102 Ambulance Dispatch**.
-- **Deterministic Medication Policy:** Painkiller inquiries route to hardcoded clinical guidance: paracetamol explanation, strict NSAID contraindications, and an explicit instruction never to discontinue chronic doctor-prescribed therapies without medical advice.
-- **No Unverified Token Streaming:** LLMs can sound authoritative while hallucinating mid-sentence. GuardDengue holds output until drafted statements are audited against retrieved source guidelines.
-- **Full Bilingual Parity:** Operates across English and Bengali (`বাংলা`) using native phrasing and regional typography (`Hind Siliguri`).
+- **Bypasses Generation on Emergencies:** Warning signs like persistent vomiting, severe abdominal pain, bleeding gums, or cold extremities skip the language model completely. The interface shows hospital escalation steps right away with one-tap dialing to **108 / 102 Ambulance Dispatch**.
+- **Catches Indian Painkiller Combinations:** Painkiller questions trigger rule-based clinical templates covering single NSAIDs, Indian fixed-dose combinations (such as Combiflam, Flexon, Zerodol-P, and Meftal-Spas), uncataloged or herbal remedies, and a reminder never to stop doctor-prescribed daily medicines on your own.
+- **Checks Claims Before Publishing:** Language models can sound confident even while getting clinical details wrong. GuardDengue drafts answers strictly from retrieved WHO 2025 passages and runs a claim audit before showing the reply.
+- **Built for English, Bengali & Transparency:** Works in English and Bengali (`বাংলা`) with high-contrast GIGW 3.0 accessibility controls, and includes a live **Observability (`তথ্য সূত্র`)** panel showing which safety rules, pipeline steps, and WHO excerpts produced each reply.
 
 ---
 
@@ -82,7 +83,7 @@ Inquiries pass through deterministic checks before any generative engine is quer
 | Case | System Behavior | Clinical Rationale |
 | :--- | :--- | :--- |
 | **Defervescence Window** | Flags plasma leakage risks; highlights emergency signs if temperature falls suddenly. | Fever drop between Days 3–7 is when severe complications peak. |
-| **Fever & Pain Relief** | Warns against aspirin, ibuprofen, naproxen, and diclofenac; references paracetamol. | NSAIDs damage gastric mucosa and inhibit platelet function. |
+| **Fever & Pain Relief** | Warns against 9 NSAIDs and 8 Indian combination brands (`Combiflam`, `Zerodol-P`, etc.); references paracetamol. | NSAIDs damage gastric mucosa and inhibit platelet function. |
 | **Chronic Prescriptions** | Reminds patients taking daily medications never to stop them on their own. | Unsupervised cessation of cardiovascular or endocrine drugs creates acute danger. |
 | **Diagnostic Windows** | Explains NS1 Antigen testing (Days 1–5) versus IgM/IgG Antibody testing (post Day 5). | Requesting tests outside their diagnostic window yields misleading negative results. |
 | **Pediatric Questions** | Shares general pediatric fever advice; refuses to compute exact home milligram doses. | Pediatric dosage calculation requires clinician confirmation. |
@@ -96,10 +97,10 @@ Inquiries pass through deterministic checks before any generative engine is quer
 | :--- | :--- | :--- |
 | **Interface** | React 19, Vite 8, TypeScript | Client application with English and Bengali script support |
 | **Design & Tokens** | Tailwind CSS v4, Radix UI | Civic theme, verified WCAG AA contrast, high-contrast toggle |
-| **Orchestration** | LangGraph, Python 3.10+ | State graph workflow, conditional routing, verification checkpoints |
-| **API Layer** | FastAPI, Uvicorn | Asynchronous backend endpoints with SSE progress events |
-| **Retrieval Engine** | Qdrant (Hybrid Dense + Sparse), Docling | Guideline chunk ingestion and hybrid keyword-semantic search |
-| **Inference** | Small Language Models (SLMs) | Low-parameter local or server models for draft generation |
+| **Orchestration** | LangGraph, Python 3.11+ | State graph workflow, conditional routing, verification checkpoints |
+| **API Layer** | FastAPI, Uvicorn | Asynchronous backend endpoints with live SSE trace streaming |
+| **Retrieval Engine** | Qdrant (`dense` default; `BM25` + `RRF` evaluated), Docling | Approved WHO 2025 chunk indexing, quarantine checks, and retrieval |
+| **Inference & Tracing** | Small Language Models (`mock` demo default), Arize Phoenix (opt-in) | Grounded draft generation plus optional OpenTelemetry spans |
 
 ---
 
@@ -107,7 +108,7 @@ Inquiries pass through deterministic checks before any generative engine is quer
 
 ### Prerequisites
 - Node.js 20+
-- Python 3.10+
+- Python 3.11–3.12 (`>=3.11,<3.13`)
 - Git
 
 ### 1. Repository Setup
@@ -122,22 +123,31 @@ cd frontend
 npm install
 npm run dev
 ```
-The citizen interface opens at `http://localhost:5173`.
+The citizen interface opens at `http://localhost:5173`. Run `npm run build` to compile the static bundle into `backend/static/` so FastAPI can serve both frontend and backend together on port `8000`.
 
 ### 3. Backend Service
 ```bash
 cd ../backend
-python -m venv venv
+python -m venv .venv
 
 # Windows
-.\venv\Scripts\activate
+.\.venv\Scripts\activate
 # Linux / macOS
-source venv/bin/activate
+source .venv/bin/activate
 
 pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
+# Optional environment config (defaults to local stores and SLM_PROVIDER=mock)
+cp .env.example .env
+
+uvicorn app.main:app --reload --port 8000
 ```
-The API server runs at `http://localhost:8000`.
+The API server (and compiled frontend when `backend/static/` is built) runs at `http://localhost:8000`.
+
+### 4. Running Tests
+```bash
+# From the repository root
+backend/.venv/Scripts/pytest.exe backend/tests/ -q
+```
 
 ---
 
@@ -155,8 +165,8 @@ The verification pipeline and safety logic are grounded in published health AI r
   [https://doi.org/10.1186/s12913-026-14851-1](https://doi.org/10.1186/s12913-026-14851-1)  
   *Supplies the 3-tier failure classification (Input, Context, and Fact conflicts) used during output auditing.*
 
-### Indexed Knowledge Areas
-The retrieval index covers official WHO, NVBDCP/NCVBDC, and ICMR guidance across 13 core categories:
+### Indexed Knowledge Areas & Quarantine Policy
+In corpus release `v0.1-dev`, Qdrant indexes **`425` approved WHO 2025 chunks**, while **`189` Indian NCVBDC chunks** and **`3` figure artifacts** remain quarantined pending clinician review. When a user explicitly asks for unapproved national NCVBDC protocols, the retrieval layer returns an unavailable-source notice rather than silently inventing local advice. The knowledge pipeline covers 13 clinical topic areas:
 1. Dengue viral biology and serotypes (DENV 1–4)
 2. Vector transmission patterns (*Aedes aegypti* and *Aedes albopictus*)
 3. Classical symptom presentation and fever differentiation
@@ -170,6 +180,8 @@ The retrieval index covers official WHO, NVBDCP/NCVBDC, and ICMR guidance across
 11. Analgesic safety and NSAID risks
 12. Public health outbreak advisory routing
 13. Inpatient hospitalization and referral indicators
+
+Further implementation details, statistical retrieval benchmarks (`Span_Recall@5`, `MRR@5`), and release gates are documented in [`plan/implementation/RETRIEVAL_EVALUATION_PLAN.md`](plan/implementation/RETRIEVAL_EVALUATION_PLAN.md).
 
 ---
 

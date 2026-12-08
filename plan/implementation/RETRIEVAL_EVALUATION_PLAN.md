@@ -2,21 +2,23 @@
 
 **Authors:** Souptik Dutta & Ayan Chakraborty  
 **Corpus Release:** `v0.1-dev` (`425` approved WHO chunks; `189` quarantined NCVBDC chunks; `3` pending figures)  
-**Runtime Default:** `RETRIEVAL_MODE = "dense"` (`Phase 8A` Hybrid RRF implemented & evaluated; `Phases 1–8B` verified; `Phase 8C` queued)
+**Runtime Default:** `RETRIEVAL_MODE = "dense"` (`Phase 8A` Hybrid RRF implemented & evaluated; `Phases 1–9` verified; `Phase 8C` queued)
 
 ---
 
 ## Abstract
 
-Clinical retrieval-augmented generation (RAG) fails in two quiet ways: retrieval misses get masked by loose evaluation, and drug-safety guardrails break on regional brand combinations. This document records the end-to-end engineering, mathematical formulation, and experimental evaluation behind GuardDengue's retrieval and medication-safety pipeline across **Phases 1 through 8B**, along with the remaining **Phase 8C** certification protocol.
+Clinical retrieval-augmented generation (RAG) fails in two quiet ways: retrieval misses get masked by loose evaluation, and drug-safety guardrails break on regional brand combinations. This document records the end-to-end engineering, mathematical formulation, and experimental evaluation behind GuardDengue's retrieval, medication-safety, and live runtime pipeline across **Phases 1 through 9**, along with the remaining **Phase 8C** certification protocol.
 
 After fixing stale database paths, building a deterministic semantic-coverage matrix, decomposing Indian fixed-dose drug combinations, and enforcing paginated SQLite-to-Qdrant parity, an initial Phase 7 dense baseline (`0.9310` recall) turned out to be inflated by post-hoc query edits. Reverting those edits in **Phase 7R** exposed the real dense baseline on `eval_dev_smoke.jsonl` (`0.5345` `Span_Recall@5`, `0.3891` `MRR@5`). In **Phase 8A**, integrating FastEmbed `Qdrant/bm25` sparse retrieval with `BAAI/bge-small-en-v1.5` via Reciprocal Rank Fusion (`Fusion.RRF`), calibrated on a disjoint 35-case split (`eval_dev_calib.jsonl`) with an out-of-scope dense cosine floor ($\tau_{\text{oos}} = 0.67$), lifted frozen 50-case validation `Span_Recall@5` from `0.8878` to **`0.9592`** and `MRR@5` from `0.7585` to **`0.8289`** (Wilcoxon $p = 0.0199$, zero safety regressions, `p50 = 28.90 ms`). However, single-query RRF still missed `Conjunct_Recall@5 >= 0.85` (`0.6000`) and binary McNemar significance ($p = 0.1250$, `4 vs 0` discordant pairs). A prototyped two-clause query splitter broke non-inferiority (`VAL_021` regression) and was rejected. Consequently, **Phase 8B** consolidated gate evaluation and added hybrid preflight tests (`105/105` pytest passing), while keeping `RETRIEVAL_MODE = "dense"` until **Phase 8C** locked dual-clinician holdout certification.
+
+Finally, **Phase 9** closed the gap between the offline evaluation harness and the live application. The extracted store config now fails closed without a silent fallback to empty mock data, FDC and unknown-drug screening and `top_k=5` retrieval are wired into the live LangGraph nodes, `/api/chat/stream` streams events directly from `clinical_pipeline.astream()` with optional Arize Phoenix tracing (`telemetry.py`), and the old dark "Inspector" overlay has been replaced by a docked bilingual **Observability** (`তথ্য সূত্র`) panel. After these updates, the regression suite grew to **`119` passing backend tests** alongside a clean frontend build.
 
 ### Contents
 1. [Thought Process: Before Planning vs. After Codebase Review](#1-thought-process-before-planning-vs-after-codebase-review)
 2. [Changed & Added Workspace Structure](#2-changed--added-workspace-structure)
 3. [Mathematical Problem Specification](#3-mathematical-problem-specification)
-4. [Phase-by-Phase Engineering Walkthrough (Phases 1 to 8B)](#4-phase-by-phase-engineering-walkthrough-phases-1-to-8b)
+4. [Phase-by-Phase Engineering Walkthrough (Phases 1 to 9)](#4-phase-by-phase-engineering-walkthrough-phases-1-to-9)
 5. [Pending Future Work: Phase 8C (Dual-Clinician Locked Production Certification)](#5-pending-future-work-phase-8c-dual-clinician-locked-production-certification)
 6. [Master Verification Ledger](#6-master-verification-ledger)
 
@@ -49,21 +51,51 @@ flowchart LR
     AD --> RG["Release Gates & Statistical A/B"]
 ```
 
+### 1.1 Blueprint vs. Current Build (10-Step Tally)
+
+If you want a quick map from our original 10-step RAG design to the actual codebase, the table below tallies each stage, where it lives in this document, and what is still missing. Where a formula exists in the code (Sections 3.1–3.4), the exact rule is noted; where a component uses deterministic policy rules instead of a numeric score, that boundary is kept explicit.
+
+| Architecture Step | Status | Where Implemented | Technical Process & Mathematical Rule |
+| :--- | :--- | :--- | :--- |
+| **1. Ingest + Normalize** | **Done** | Phases 1, 5 (`sqlite_store.py`, `preflight.py`) | Docling extracts corpus `v0.1-dev` into SQLite + Qdrant ($425$ approved WHO $+ 189$ quarantined NCVBDC $+ 3$ pending figures $= 617$ chunks). `preflight.py` checks `1:1` `chunk_content_hash` parity and fails closed on missing `KNOWLEDGE_DIR` paths. |
+| **2. Hybrid Retrieval** | **Done** *(Dense default)* | Phase 8A, Sec. 3.2 (`embeddings.py`, `vector_store.py`) | Prefetches $L = 20$ dense (`BAAI/bge-small-en-v1.5`, 384-d) and sparse (`Qdrant/bm25`) candidates, then fuses via $\text{RRF}(d) = \sum_{m \in \{\text{dense}, \text{sparse}\}} (\kappa + \text{rank}_m(d))^{-1}$ for top $k = 5$. Runtime defaults to `"dense"` until Phase 8C. |
+| **3. ANN + Reranking** | **Partial** | Phase 8A (`vector_store.py`) | Qdrant ANN candidate fetch and rank-based `Fusion.RRF` are live. A learned cross-encoder reranker is **not built**; a single-pass Slot-5 conjunctive reranker is queued for Phase 8C evaluation. |
+| **4. Source Confidence** | **Done** *(Policy-based)* | Phases 3, 8A (`engine.py`, `vector_store.py`) | Uses a deterministic 6-row semantic coverage matrix (`complete`, `partial`, `unavailable`), `UNAPPROVED_FIGURE_REFS` quarantine flags, and the dense cosine floor $\max_{d \in \text{Top-}k} \langle \mathbf{q}_{\text{dense}}, \mathbf{d}_{\text{dense}} \rangle \ge \tau_{\text{oos}}$ ($\tau_{\text{oos}} = 0.67$) rather than a numeric freshness or trust weight. |
+| **5. Constrained Generation** | **Done** | Phases 4, 9 (`screener.py`, `draft_node.py`, `verify_node.py`) | Zone 2 screens urgent signs, $9$ NSAIDs, $8$ Indian FDCs, and uncataloged remedies in sub-20ms deterministic templates. Education queries draft from $k = 5$ WHO 2025 excerpts only and pass through `verify_node` claim auditing (up to 2 attempts). |
+| **6. Citation-Backed** | **Done** | Phases 2, 6, 9 (`adapter.py`, `CitationAccordion.tsx`) | Every retrieved hit carries `doc_id`, `page_start`–`page_end`, `section_path`, and `corpus_release`. Benchmarks resolve `5–20` token verbatim text anchors dynamically against SQLite rather than pinning brittle chunk UUIDs. |
+| **7. Hallucination Fallback** | **Done** | Phases 3, 8A, 9 (`abstain_node.py`, `SafeAbstainCard.tsx`) | Fails closed whenever $\text{Hits}(q) = \emptyset$, $\max \text{cos} < 0.67$, quarantined local guidelines are demanded, or `verify_node` rejects a draft—returning a safe clinical abstention (`NO_APPROVED_EVIDENCE` / clinician referral) instead of guessing. |
+| **8. Continuous Evals** | **Done** *(Phase 8C queued)* | Phases 6–8B (`eval_runner.py`, `release_gates.py`) | Disjoint splits ($30$ smoke, $35$ calib, $50$ validation) scored by $\text{SpanRecall}_5$, $\text{ConjunctHit}_5$, and $\text{MRR}_5$ with paired McNemar/Wilcoxon gates, plus `119` pytest checks. `100+` dual-clinician SHA-256 locked holdout certification (Phase 8C) remains queued. |
+| **9. Caching + Memory** | **Partial** | Phases 8A, 9 (`embeddings.py`, `vector_store.py`) | FastEmbed model handles and Qdrant `_verified_collections` schema checks are cached in memory. A dedicated high-frequency query/response or retrieval-path cache is **not built**. |
+| **10. Observability** | **Done** | Phase 9 (`sse.py`, `telemetry.py`, `InspectorPanel.tsx`, `trace.tsx`) | Unified `clinical_pipeline.astream()` SSE stream feeds a docked bilingual **Observability** (`তথ্য সূত্র`) UI showing step statuses, matched rules, retrieved WHO passages, and latencies, alongside optional Arize Phoenix / OTel tracing. |
+
 ---
 
 ## 2. Changed & Added Workspace Structure
 
-Only files created or modified across Phases 1 through 8B are listed below (derived directly from `git status --short`):
+Only core files created or modified across Phases 1 through 9 are listed below:
 
 ```text
 guard-dengue/
 ├── plan/
 │   └── implementation/
 │       └── RETRIEVAL_EVALUATION_PLAN.md          # Master implementation & evaluation paper
+├── frontend/src/
+│   ├── store/trace.tsx                           # Live SSE pipeline trace store (useTrace)
+│   ├── components/inspector/InspectorPanel.tsx   # Docked Observability ("তথ্য সূত্র") panel
+│   ├── components/layout/AppShell.tsx            # Header Observability toggle & layout shell
+│   └── pages/ChatPage.tsx                        # Responsive grid hosting live trace & chat
 └── backend/
     ├── app/
+    │   ├── api/
+    │   │   ├── routes.py                         # REST + SSE endpoints with trace spans
+    │   │   └── sse.py                            # Unified LangGraph astream() SSE generator
     │   ├── core/
-    │   │   └── config.py                         # Extracted store paths, RETRIEVAL_MODE, OOS floor (0.67)
+    │   │   ├── config.py                         # Fail-closed store paths, RETRIEVAL_MODE, Phoenix flags
+    │   │   └── telemetry.py                      # Optional Arize Phoenix / OpenTelemetry instrumentation
+    │   ├── graph/nodes/
+    │   │   ├── retrieve_node.py                  # top_k=5 retrieval + coverage/span telemetry
+    │   │   ├── draft_node.py                     # WHO 2025 constrained drafting + revision notes
+    │   │   └── verify_node.py                    # Verification audit + span conflict attributes
     │   ├── retrieval/
     │   │   ├── adapter.py                        # CanonicalEvaluationResult, RequestedScope bridge
     │   │   ├── embeddings.py                     # Fail-closed Qdrant/bm25 sparse embedder + dense cache
@@ -72,7 +104,9 @@ guard-dengue/
     │   │   ├── sqlite_store.py                   # Approved chunk & manifest queries
     │   │   └── vector_store.py                   # Dense + Hybrid Prefetch/RRF + OOS cosine gate
     │   └── safety/
-    │       └── drug_registry.py                  # 9 NSAIDs, 8 Indian FDCs, chronic/negated/unknown rules
+    │       ├── drug_registry.py                  # 9 NSAIDs, 8 Indian FDCs, chronic/negated/unknown rules
+    │       ├── screener.py                       # Zone 2 wiring for FDC, chronic, negated & unknown meds
+    │       └── templates.py                      # Bilingual urgent, NSAID, chronic Rx & unknown templates
     ├── knowledge_pipeline/
     │   ├── __init__.py
     │   ├── build_smoke_benchmark.py              # Reproducible builder for 30-case smoke set
@@ -81,7 +115,7 @@ guard-dengue/
     │   ├── eval_runner.py                        # Evaluation runner calling shared gate evaluator
     │   ├── release_gates.py                      # Shared gate evaluator, McNemar, Wilcoxon, SHA-256 lock
     │   └── extracted/
-    │       ├── release_manifest_v0.1-dev.json    # Corpus & safety policy manifest
+    │       ├── release_manifest_v0.1-dev.json    # Corpus & safety policy manifest (prepared_by: souptik_dutta)
     │       ├── eval_dev_smoke.jsonl              # 30 smoke cases (29 retrieval-eligible)
     │       ├── eval_dev_calib.jsonl              # 35 disjoint calibration cases (25 clinical + 10 OOS)
     │       ├── eval_dev_validation.jsonl         # 50 frozen held-out validation cases (10 conjunctive)
@@ -98,6 +132,10 @@ guard-dengue/
         ├── test_eval_runner.py                   # Phase 7 scorer & runner invariants
         ├── test_hybrid_retrieval.py              # Phase 8A BM25 fail-closed, RRF rescue & OOS tests
         ├── test_release_gates.py                 # Phase 8A/8B McNemar, Wilcoxon & locked gate tests
+        ├── test_safety_screener.py               # Zone 2 red-flag, FDC & unknown med tests
+        ├── test_langgraph_flow.py                # End-to-end LangGraph routing & revision checks
+        ├── test_api_endpoints.py                 # REST + unified SSE streaming contract checks
+        ├── test_telemetry.py                     # Optional Phoenix / OTel fail-open tests
         └── test_retrieval.py                     # Core Zone 4 retrieval integration tests
 ```
 
@@ -160,7 +198,7 @@ For a locked benchmark file $F$, SHA-256 verification checks $H(F) = \text{SHA-2
 
 ---
 
-## 4. Phase-by-Phase Engineering Walkthrough (Phases 1 to 8B)
+## 4. Phase-by-Phase Engineering Walkthrough (Phases 1 to 9)
 
 ### Phase 1: Environment, Store & Config Synchronization
 
@@ -171,11 +209,9 @@ For a locked benchmark file $F$, SHA-256 verification checks $H(F) = \text{SHA-2
   ```python
   # guard-dengue/backend/app/core/config.py
   KNOWLEDGE_DIR: Path = BACKEND_ROOT / "knowledge_pipeline" / "extracted"
-  SQLITE_DB_PATH: Path = (
-      KNOWLEDGE_DIR / "guarddengue_chunks.db"
-      if (KNOWLEDGE_DIR / "guarddengue_chunks.db").exists()
-      else DATA_DIR / "guarddengue_chunks.db"
-  )
+  SQLITE_DB_PATH: Path = KNOWLEDGE_DIR / "guarddengue_chunks.db"
+  QDRANT_STORAGE_DIR: Path = KNOWLEDGE_DIR / "qdrant_local"
+  POLICY_FILE_PATH: Path = KNOWLEDGE_DIR / "safety_policy_v0.1-dev.json"
   QDRANT_COLLECTION: str = "guarddengue_v0.1-dev"
   RETRIEVAL_MODE: Literal["dense", "hybrid"] = "dense"
   HYBRID_PREFETCH_LIMIT: int = 20
@@ -386,6 +422,18 @@ flowchart TD
   ```
 * **Outcome:** `preflight.py --mode hybrid` passed (`425` chunks), `release_gates.py --baseline-mode` passed, and **`105/105` pytest tests passed in `6.58s`**.
 
+### Phase 9: Runtime Pipeline Unification, Fail-Closed Stores & Live Observability
+
+* **Why this decision:** After Phase 8B locked the offline harness, three runtime seams were still out of step. `config.py` quietly fell back to `DATA_DIR / "guarddengue_chunks.db"` when an extracted DB was missing, `screener.py` only blocked bare NSAIDs without wiring FDC decomposition or unknown-drug escalation into the live chat path, and `/api/chat/stream` ran separate ad-hoc logic instead of streaming straight from the LangGraph graph. On top of that, the frontend "Inspector" overlay had a dark header that clashed with the warm saffron layout, covered the right edge of answers on desktop, and sounded like a police tool.
+* **Benefits:** Brings every verified Phase 1–8B safeguard into the live FastAPI and React app, keeps REST and SSE outputs identical, lets developers inspect retrieval and NLI telemetry in Arize Phoenix or right inside the UI, and keeps citizen-facing copy readable in both English and Bengali.
+* **Trade-offs:** Putting `Observability` (`তথ্য সূত্র`) inline beside the chat desk on `>= 1024px` screens prevents answer occlusion, though it narrows the chat column slightly when opened. Arize Phoenix tracing stays opt-in (`ENABLE_PHOENIX_TRACING = False`) so local runs never depend on a running collector.
+* **Implementation:**
+  * **Fail-Closed Config & Provenance:** Removed the silent `DATA_DIR` fallback in [config.py](guard-dengue/backend/app/core/config.py) so extracted SQLite, Qdrant, and policy paths are mandatory (`seed_dev_data.py` and [release_manifest_v0.1-dev.json](guard-dengue/backend/knowledge_pipeline/extracted/release_manifest_v0.1-dev.json) now record `prepared_by: "souptik_dutta"`).
+  * **Live Safety & `top_k=5` Graph Wiring:** Updated [screener.py](guard-dengue/backend/app/safety/screener.py) and [templates.py](guard-dengue/backend/app/safety/templates.py) so FDC queries append constituent breakdowns (`AVOID_FDC_CONTRAINDICATED`), chronic antiplatelet cases add clinician-handoff warnings (`CHRONIC_PRESCRIPTION_CAVEAT`), `"avoid <drug>"` questions route to education, and uncataloged or herbal remedies trigger `ESCALATE_UNKNOWN_MEDICATION`. Updated [retrieve_node.py](guard-dengue/backend/app/graph/nodes/retrieve_node.py) to pass `top_k=5, return_details=True` with coverage metadata into `DengueGraphState`, and aligned [draft_node.py](guard-dengue/backend/app/graph/nodes/draft_node.py) prompts to WHO 2025 wording.
+  * **Unified SSE & Optional Phoenix Telemetry:** Replaced the duplicated stream handler in [sse.py](guard-dengue/backend/app/api/sse.py) with `clinical_pipeline.astream(initial_state, stream_mode="updates")`, emitting canonical stage events (`screener_triage`, `template_bypass`, `retrieval_complete`, `verification_audit`, `revision_triggered`, `answer_publish`, `answer_abstain`). Added [telemetry.py](guard-dengue/backend/app/core/telemetry.py) with `init_telemetry()` and `pipeline_trace_span()` (OpenInference `CHAIN` span), plus custom OpenTelemetry attributes in `retrieve_node.py` and `verify_node.py`.
+  * **Docked Observability UI (`তথ্য সূত্র`):** Replaced the old dark modal with a docked panel (`InspectorPanel.tsx`) driven by [trace.tsx](guard-dengue/frontend/src/store/trace.tsx) (`useTrace()`), styled in GuardDengue's saffron/cream/teal tokens and GIGW 3.0 high-contrast mode (`[data-contrast="high"]`). Citizens and reviewers can inspect the live 5-step execution list, matched rules, retrieved WHO passages, and latencies in plain English or Bengali while reading the reply.
+* **Outcome:** `frontend/` passed `npm run lint` (`0` errors, `7` warnings) and `npm run build` (`744ms` into `backend/static/`), and the expanded backend test suite (`test_safety_screener.py`, `test_langgraph_flow.py`, `test_api_endpoints.py`, `test_telemetry.py`) passed **`119/119` pytest tests in `4.79s`**.
+
 ---
 
 ## 5. Pending Future Work: Phase 8C (Dual-Clinician Locked Production Certification)
@@ -412,6 +460,7 @@ flowchart TD
 | **Hybrid Preflight** | `backend/.venv/Scripts/python.exe backend/knowledge_pipeline/preflight.py --mode hybrid` | `PASSED` (`425` chunks in sync) |
 | **Smoke Benchmark** | `backend/.venv/Scripts/python.exe backend/knowledge_pipeline/validate_benchmark.py --file backend/knowledge_pipeline/extracted/eval_dev_smoke.jsonl` | `PASSED` (`30` cases, `0` failures) |
 | **Calibration & Validation Splits** | `backend/.venv/Scripts/python.exe backend/knowledge_pipeline/validate_benchmark.py --file backend/knowledge_pipeline/extracted/eval_dev_validation.jsonl` | `PASSED` (`35` calib + `50` val, `0` failures) |
-| **Full Regression Suite** | `backend/.venv/Scripts/pytest.exe backend/tests/ -v` | **`105 passed in 6.58s`** |
+| **Full Backend Regression Suite** | `backend/.venv/Scripts/pytest.exe backend/tests/ -q` | **`119 passed, 4 warnings in 4.79s`** |
+| **Frontend Lint & Static Bundle** | `cd frontend ; npm run lint ; npm run build` | **`PASSED` (`0` lint errors; built into `backend/static/` in `744ms`)** |
 | **Baseline Release Gate** | `backend/.venv/Scripts/python.exe backend/knowledge_pipeline/release_gates.py --scorecard backend/knowledge_pipeline/extracted/dense_baseline_scorecard.json --manifest backend/knowledge_pipeline/extracted/release_manifest_v0.1-dev.json --benchmark backend/knowledge_pipeline/extracted/eval_dev_smoke.jsonl --baseline-mode` | `PASSED` (`p50 = 19.18 ms`, all `7` invariants `PASS`) |
 | **Hybrid A/B Gate (Frozen Val)** | `backend/.venv/Scripts/python.exe backend/knowledge_pipeline/release_gates.py --scorecard backend/knowledge_pipeline/extracted/hybrid_rrf_scorecard.json --baseline backend/knowledge_pipeline/extracted/dense_validation_scorecard.json --manifest backend/knowledge_pipeline/extracted/release_manifest_v0.1-dev.json --benchmark backend/knowledge_pipeline/extracted/eval_dev_validation.jsonl --enforce-ab-significance` | `Span_Recall@5 = 0.9592`, `Wilcoxon p = 0.0199`, `Non-Inferiority = PASS`, `p50 = 28.90 ms`; blocked on `Conjunct_Recall@5 = 0.6000` & `McNemar p = 0.1250` |
