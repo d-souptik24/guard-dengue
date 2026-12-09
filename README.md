@@ -6,7 +6,7 @@
 
 [![Status: Academic Prototype](https://img.shields.io/badge/Status-Academic_Prototype-2563EB?style=flat-square)](https://github.com/d-souptik24/guard-dengue)
 [![Stack](https://img.shields.io/badge/Stack-React_19_•_FastAPI_•_LangGraph-059669?style=flat-square)](https://github.com/d-souptik24/guard-dengue)
-[![Retrieval](https://img.shields.io/badge/Retrieval-Qdrant_(Dense_%2B_Hybrid_Eval)-DC2626?style=flat-square)](https://qdrant.tech/)
+[![Retrieval](https://img.shields.io/badge/Retrieval-Qdrant_%26_SQLite-DC2626?style=flat-square)](https://qdrant.tech/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
 
 <br />
@@ -30,51 +30,34 @@ Standard language models are trained to produce fluent, reassuring answers. In a
 | **Headache & joint aches** | Suggests ibuprofen, aspirin, or Combiflam. | NSAIDs impair platelet aggregation and cause gastrointestinal mucosal bleeding in thrombocytopenic patients. |
 | **Child with high fever** | Tries to calculate weight-based paracetamol milligrams. | Dosage calculations for pediatric febrile illness require clinical oversight to prevent hepatic toxicity. |
 
-GuardDengue maintains a strict separation: **it provides general health awareness, never personal medical diagnosis, treatment, or dose titration.** Emergency warning signs trigger immediate hospital escalation cards without touching a language model, while educational questions require guideline verification before publication.
+GuardDengue keeps a strict boundary: **it provides verified dengue awareness, never personal diagnosis, prescriptions, or dosage calculation.** Rather than letting a language model improvise on high-risk symptoms or unfamiliar drug brands, it isolates emergencies and medication checks into deterministic clinical rules before any text generation runs.
 
 ---
 
 ## Architecture Flow
 
-Inquiries pass through deterministic checks before any generative engine is queried:
+Every user message passes through deterministic safety screening before any language model is called:
 
-```text
-                        Inbound Citizen Query (English / বাংলা)
-                                           │
-                                           ▼
-                           Deterministic Clinical Screener
-                         (Sub-20ms red-flag & drug screening)
-                                           │
-         ┌─────────────────┬───────────────┴───────────────┬─────────────────┐
-         ▼                 ▼                               ▼                 ▼
-    [ urgent ]       [ medication ]                  [ uncertain ]     [ education ]
-         │                 │                               │                 │
-   Emergency Card    Rule-Based Reply              Safe Refusal      Qdrant + SQLite
-   Direct hospital   NSAID / Indian FDC risk;      Directs to        WHO 2025 Search
-   call to 108/102   Unknown remedy referral;      helpline and      (Local NCVBDC
-   Bypasses LLM      Keep chronic daily Rx         doctor review     quarantined)
-                                                                             │
-                                                                             ▼
-                                                                       Bilingual SLM
-                                                                       Draft Generation
-                                                                             │
-                                                                             ▼
-                                                                     Post-Gen Verification
-                                                                     (Claim conflict audit)
-                                                                             │
-                                                                      Passed │ Rejected
-                                                                             ├──► Safe Refusal
-                                                                             ▼
-                                                                     Verified Response
-                                                                     with Source Citations
+```mermaid
+flowchart TD
+    Q["Citizen Query (English / Bengali)"] --> S["Clinical Screener (<20 ms)"]
+    S -->|"Red-flag warning sign"| U["Emergency Card: Dial 108 / 102 (Bypasses LLM)"]
+    S -->|"NSAID / Indian FDC / Unknown remedy"| M["Rule-Based Medication Reply (Bypasses LLM)"]
+    S -->|"Out of scope"| A1["Safe Refusal + State Helpline"]
+    S -->|"Dengue education"| R["Qdrant + SQLite Search (WHO 2025; NCVBDC quarantined)"]
+    R -->|"No approved match"| A1
+    R -->|"Top excerpts"| D["Bilingual SLM Draft"]
+    D --> V["Post-Generation Claim Audit"]
+    V -->|"Pass"| P["Verified Answer + Citations"]
+    V -->|"Reject"| A1
 ```
 
 ### Key Engineering Decisions
 
-- **Bypasses Generation on Emergencies:** Warning signs like persistent vomiting, severe abdominal pain, bleeding gums, or cold extremities skip the language model completely. The interface shows hospital escalation steps right away with one-tap dialing to **108 / 102 Ambulance Dispatch**.
-- **Catches Indian Painkiller Combinations:** Painkiller questions trigger rule-based clinical templates covering single NSAIDs, Indian fixed-dose combinations (such as Combiflam, Flexon, Zerodol-P, and Meftal-Spas), uncataloged or herbal remedies, and a reminder never to stop doctor-prescribed daily medicines on your own.
-- **Checks Claims Before Publishing:** Language models can sound confident even while getting clinical details wrong. GuardDengue drafts answers strictly from retrieved WHO 2025 passages and runs a claim audit before showing the reply.
-- **Built for English, Bengali & Transparency:** Works in English and Bengali (`বাংলা`) with high-contrast GIGW 3.0 accessibility controls, and includes a live **Observability (`তথ্য সূত্র`)** panel showing which safety rules, pipeline steps, and WHO excerpts produced each reply.
+- **Bypasses Generation on Emergencies:** Warning signs such as persistent vomiting, severe abdominal pain, bleeding gums, or cold extremities skip the language model completely. The interface shows hospital escalation steps immediately with one-tap dialing to **108 / 102 Ambulance Dispatch**.
+- **Catches Indian Painkiller Combinations:** Painkiller questions trigger rule-based clinical templates covering single NSAIDs, Indian fixed-dose combinations (Combiflam, Flexon, Zerodol-P, Meftal-Spas), uncataloged or herbal remedies, and a reminder never to stop doctor-prescribed daily medicines on your own.
+- **Checks Claims Before Publishing:** Language models can sound confident even while getting clinical details wrong. GuardDengue drafts answers from retrieved WHO 2025 passages and runs a claim audit before showing the reply.
+- **Built for Bilingual Access & Transparency:** Works in English and Bengali with GIGW 3.0 high-contrast accessibility controls, plus a live **Observability** panel showing which safety rules, pipeline steps, and WHO sources produced each answer.
 
 ---
 
@@ -83,7 +66,7 @@ Inquiries pass through deterministic checks before any generative engine is quer
 | Case | System Behavior | Clinical Rationale |
 | :--- | :--- | :--- |
 | **Defervescence Window** | Flags plasma leakage risks; highlights emergency signs if temperature falls suddenly. | Fever drop between Days 3–7 is when severe complications peak. |
-| **Fever & Pain Relief** | Warns against 9 NSAIDs and 8 Indian combination brands (`Combiflam`, `Zerodol-P`, etc.); references paracetamol. | NSAIDs damage gastric mucosa and inhibit platelet function. |
+| **Fever & Pain Relief** | Flags NSAIDs and Indian combination brands (such as Combiflam and Zerodol-P); highlights safer paracetamol limits. | NSAIDs damage gastric mucosa and inhibit platelet function. |
 | **Chronic Prescriptions** | Reminds patients taking daily medications never to stop them on their own. | Unsupervised cessation of cardiovascular or endocrine drugs creates acute danger. |
 | **Diagnostic Windows** | Explains NS1 Antigen testing (Days 1–5) versus IgM/IgG Antibody testing (post Day 5). | Requesting tests outside their diagnostic window yields misleading negative results. |
 | **Pediatric Questions** | Shares general pediatric fever advice; refuses to compute exact home milligram doses. | Pediatric dosage calculation requires clinician confirmation. |
@@ -91,82 +74,24 @@ Inquiries pass through deterministic checks before any generative engine is quer
 
 ---
 
-## Technical Stack
-
-| Layer | Tools | Role |
-| :--- | :--- | :--- |
-| **Interface** | React 19, Vite 8, TypeScript | Client application with English and Bengali script support |
-| **Design & Tokens** | Tailwind CSS v4, Radix UI | Civic theme, verified WCAG AA contrast, high-contrast toggle |
-| **Orchestration** | LangGraph, Python 3.11+ | State graph workflow, conditional routing, verification checkpoints |
-| **API Layer** | FastAPI, Uvicorn | Asynchronous backend endpoints with live SSE trace streaming |
-| **Retrieval Engine** | Qdrant (`dense` default; `BM25` + `RRF` evaluated), Docling | Approved WHO 2025 chunk indexing, quarantine checks, and retrieval |
-| **Inference & Tracing** | Small Language Models (`mock` demo default), Arize Phoenix (opt-in) | Grounded draft generation plus optional OpenTelemetry spans |
-
----
-
-## Setup & Local Run
-
-### Prerequisites
-- Node.js 20+
-- Python 3.11–3.12 (`>=3.11,<3.13`)
-- Git
-
-### 1. Repository Setup
-```bash
-git clone https://github.com/d-souptik24/guard-dengue.git
-cd guard-dengue
-```
-
-### 2. Frontend Interface
-```bash
-cd frontend
-npm install
-npm run dev
-```
-The citizen interface opens at `http://localhost:5173`. Run `npm run build` to compile the static bundle into `backend/static/` so FastAPI can serve both frontend and backend together on port `8000`.
-
-### 3. Backend Service
-```bash
-cd ../backend
-python -m venv .venv
-
-# Windows
-.\.venv\Scripts\activate
-# Linux / macOS
-source .venv/bin/activate
-
-pip install -r requirements.txt
-# Optional environment config (defaults to local stores and SLM_PROVIDER=mock)
-cp .env.example .env
-
-uvicorn app.main:app --reload --port 8000
-```
-The API server (and compiled frontend when `backend/static/` is built) runs at `http://localhost:8000`.
-
-### 4. Running Tests
-```bash
-# From the repository root
-backend/.venv/Scripts/pytest.exe backend/tests/ -q
-```
-
----
-
 ## Clinical Evidence Grounding
 
-The verification pipeline and safety logic are grounded in published health AI research:
+GuardDengue's verification rules draw directly from two published healthcare AI studies:
 
 - **RAG Vulnerabilities in Clinical Contexts:**  
-  *Amugongo et al., PLOS Digital Health (2025)*  
-  [https://doi.org/10.1371/journal.pdig.0000877](https://doi.org/10.1371/journal.pdig.0000877)  
-  *Confirms that unstructured generative search without deterministic bypasses routinely fabricates medical claims.*
+  *Amugongo et al., PLOS Digital Health (2025)* — [doi.org/10.1371/journal.pdig.0000877](https://doi.org/10.1371/journal.pdig.0000877)  
+  *Shows why unstructured generative search without hard clinical bypasses routinely fabricates medical claims.*
 
 - **Hallucination Taxonomy in Healthcare AI:**  
-  *Basu & Huynh, BMC Health Services Research (2026)*  
-  [https://doi.org/10.1186/s12913-026-14851-1](https://doi.org/10.1186/s12913-026-14851-1)  
-  *Supplies the 3-tier failure classification (Input, Context, and Fact conflicts) used during output auditing.*
+  *Basu & Huynh, BMC Health Services Research (2026)* — [doi.org/10.1186/s12913-026-14851-1](https://doi.org/10.1186/s12913-026-14851-1)  
+  *Defines the three conflict checks (input, context, and fact) we run before publishing any generated reply.*
 
-### Indexed Knowledge Areas & Quarantine Policy
-In corpus release `v0.1-dev`, Qdrant indexes **`425` approved WHO 2025 chunks**, while **`189` Indian NCVBDC chunks** and **`3` figure artifacts** remain quarantined pending clinician review. When a user explicitly asks for unapproved national NCVBDC protocols, the retrieval layer returns an unavailable-source notice rather than silently inventing local advice. The knowledge pipeline covers 13 clinical topic areas:
+### Knowledge Base & Quarantine Policy
+Right now, answers come strictly from reviewed **WHO 2025** clinical guidelines (`425` verified sections). Indian **NCVBDC** sections (`189`) and `3` complex figures are held back until clinicians finish reviewing them—so if someone asks for unverified national protocols, GuardDengue tells them the source is not yet approved rather than guessing.
+
+<details>
+<summary>View the 13 covered clinical topic areas</summary>
+
 1. Dengue viral biology and serotypes (DENV 1–4)
 2. Vector transmission patterns (*Aedes aegypti* and *Aedes albopictus*)
 3. Classical symptom presentation and fever differentiation
@@ -181,7 +106,7 @@ In corpus release `v0.1-dev`, Qdrant indexes **`425` approved WHO 2025 chunks**,
 12. Public health outbreak advisory routing
 13. Inpatient hospitalization and referral indicators
 
-Further implementation details, statistical retrieval benchmarks (`Span_Recall@5`, `MRR@5`), and release gates are documented in [`plan/implementation/RETRIEVAL_EVALUATION_PLAN.md`](plan/implementation/RETRIEVAL_EVALUATION_PLAN.md).
+</details>
 
 ---
 
@@ -195,27 +120,47 @@ Further implementation details, statistical retrieval benchmarks (`Span_Recall@5
 
 ---
 
-## Academic Context & Supervision
+## For Developers & Reviewers
 
-- **Academic Affiliation:** A. K. Choudhury School of Information Technology (A.K.C.S.I.T.), University of Calcutta
-- **Target Initiative:** Proposed for the Department of Health & Family Welfare, Government of West Bengal
-- **Faculty Supervisor:**
-  - **Prof. (Dr.) Amlan Chakraborty** — Director & Professor, A.K.C.S.I.T., University of Calcutta
-- **Research Co-Supervisors & Mentors:**
-  - **Dr. Wazib** — Research Mentorship (LLM/SLM & RAG Systems Architecture)
-  - **Dr. Jhilam** — Research Mentorship (Health Data Analytics & Clinical Evaluation)
+<details>
+<summary>Local setup and test commands (Node.js 20+, Python 3.11–3.12)</summary>
 
-### Student Researchers & Project Contributors
-*Undergraduate Researchers (B.Tech in Information Technology, A.K.C.S.I.T., University of Calcutta)*
+```bash
+# 1. Clone
+git clone https://github.com/d-souptik24/guard-dengue.git
+cd guard-dengue
 
-- [Souptik Dutta](https://github.com/d-souptik24) (`@d-souptik24`)
-- [Ayan Chakraborty](https://github.com/Ayan-chakraborty255) (`@Ayan-chakraborty255`)
-- [Rupchand Naiya](https://github.com/usergithubrup) (`@usergithubrup`)
-- [Swarnajit Paul](https://github.com/swarnajit006) (`@swarnajit006`)
+# 2. Frontend (http://localhost:5173) — run `npm run build` to bundle into backend/static/
+cd frontend
+npm install
+npm run dev
 
+# 3. Backend (http://localhost:8000)
+cd ../backend
+python -m venv .venv
+.\.venv\Scripts\activate      # Windows (use `source .venv/bin/activate` on Linux/macOS)
+pip install -r requirements.txt
+cp .env.example .env         # Optional; defaults to local stores and SLM_PROVIDER=mock
+uvicorn app.main:app --reload --port 8000
+
+# 4. Run test suite (from repository root)
+backend/.venv/Scripts/pytest.exe backend/tests/ -q
+```
+
+</details>
+
+---
+
+## Academic Context & Team
+
+Built at **A. K. Choudhury School of Information Technology (A.K.C.S.I.T.), University of Calcutta**, and proposed for the **Department of Health & Family Welfare, Government of West Bengal**.
+
+- **Faculty Supervisor:** Prof. (Dr.) Amlan Chakraborty *(Director & Professor, A.K.C.S.I.T.)*
+- **Research Mentors:** Dr. Wazib *(LLM/SLM & RAG Architecture)* · Dr. Jhilam *(Health Data Analytics & Clinical Evaluation)*
+- **Student Researchers (B.Tech IT):** [Souptik Dutta](https://github.com/d-souptik24) (`@d-souptik24`) · [Ayan Chakraborty](https://github.com/Ayan-chakraborty255) (`@Ayan-chakraborty255`) · [Rupchand Naiya](https://github.com/usergithubrup) (`@usergithubrup`) · [Swarnajit Paul](https://github.com/swarnajit006) (`@swarnajit006`)
 
 ---
 
 <div align="center">
-  <sub>Developed for evidence-grounded dengue health awareness in West Bengal. Grounded in verified clinical practice guidelines.</sub>
+  <sub>Built at A.K.C.S.I.T., University of Calcutta for dengue health awareness in West Bengal.</sub>
 </div>
